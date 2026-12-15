@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3faf763ade534d222b4449357f0cf9d8, type: 3}
+  m_Name: NintendoSwitchProController
+  m_EditorClassIdentifier:
+  _baseKeys:
+  - controller/nintendo_switch_pro_controller
+  - controller/nintendo_switch2_pro_controller
+  _glyphs:
+  - _key: left_stick/horizontal
+    _value: {fileID: 21300000, guid: 65c7715de273c844eb0d7ceac86b7816, type: 2}
+  - _key: left_stick/right
+    _value: {fileID: 21300000, guid: 89b93398b36909b4b9220beaa755b750, type: 2}
+  - _key: left_stick/left
+    _value: {fileID: 21300000, guid: ecc41201ecd9c3c42b89ce4010e89bcc, type: 2}
+  - _key: left_stick/vertical
+    _value: {fileID: 21300000, guid: 2f0aaf782c2dc904c99be95af3c74a2d, type: 2}
+  - _key: left_stick/up
+    _value: {fileID: 21300000, guid: 185aebaa8cab9104f8150fbac6ba27b1, type: 2}
+  - _key: left_stick/down
+    _value: {fileID: 21300000, guid: 55557a2afb1271145b3b841d58726d30, type: 2}
+  - _key: right_stick/horizontal
+    _value: {fileID: 21300000, guid: de44173f432588f458ec23b94c45da21, type: 2}
+  - _key: right_stick/right
+    _value: {fileID: 21300000, guid: 0857a1ad12c995441b37d0debd529bdc, type: 2}
+  - _key: right_stick/left
+    _value: {fileID: 21300000, guid: af6efa62b8f645442bf17a9aec19315f, type: 2}
+  - _key: right_stick/vertical
+    _value: {fileID: 21300000, guid: d669767dcb28d55459a999501d52c4ba, type: 2}
+  - _key: right_stick/up
+    _value: {fileID: 21300000, guid: 8eadfe9768ce1784499984ab896da01d, type: 2}
+  - _key: right_stick/down
+    _value: {fileID: 21300000, guid: 94a6829c3abbc054c8a30d2a23f5d6e5, type: 2}
+  - _key: b
+    _value: {fileID: 21300000, guid: 97d9b88fc78140a439cc15dea4361a3a, type: 2}
+  - _key: a
+    _value: {fileID: 21300000, guid: 1b3c902ddb27c5c44a6e12e3028a7975, type: 2}
+  - _key: y
+    _value: {fileID: 21300000, guid: 080319fc5494f184d8d45161a9b0cba9, type: 2}
+  - _key: x
+    _value: {fileID: 21300000, guid: f64d230c8becbf146890a4cab2a429e3, type: 2}
+  - _key: l
+    _value: {fileID: 21300000, guid: c60bc9e54a6a7964a9b6b08599f94822, type: 2}
+  - _key: r
+    _value: {fileID: 21300000, guid: fc4395396eebd434eb418e027ef87daa, type: 2}
+  - _key: zl
+    _value: {fileID: 21300000, guid: 923893f176877b340b5c0a2003aceee9, type: 2}
+  - _key: zr
+    _value: {fileID: 21300000, guid: 1c7dcfef44a79da4b9e61c94dade9d52, type: 2}
+  - _key: minus
+    _value: {fileID: 21300000, guid: 2b18f026bc45aba4ca49b63e1b5dd8ee, type: 2}
+  - _key: plus
+    _value: {fileID: 21300000, guid: 85f5531e1e0a8534594ab5918646d74f, type: 2}
+  - _key: capture
+    _value: {fileID: 21300000, guid: 0e27ccd05122cc74b911f6db62777469, type: 2}
+  - _key: home
+    _value: {fileID: 21300000, guid: fd0d8c6b4152ec542b1a31415c7c9385, type: 2}
+  - _key: left_stick/button
+    _value: {fileID: 21300000, guid: 9d74b7346a82f1340908a28f951e899f, type: 2}
+  - _key: right_stick/button
+    _value: {fileID: 21300000, guid: b50789727073e954085f62e0b21b0e89, type: 2}
+  - _key: dpad/up
+    _value: {fileID: 21300000, guid: f8e38b3f44bce49418aac9915752b50f, type: 2}
+  - _key: dpad/right
+    _value: {fileID: 21300000, guid: 5afd937de6532a74292b6b92a014874a, type: 2}
+  - _key: dpad/down
+    _value: {fileID: 21300000, guid: c4dbb4b3535c9be4c8ac69b1ab349ffb, type: 2}
+  - _key: dpad/left
+    _value: {fileID: 21300000, guid: 52e07f0689f4325408cbb10aab8903b4, type: 2}
+  - _key: left_stick
+    _value: {fileID: 21300000, guid: 938ddcd8d090ead419c0662321b9d24d, type: 2}
+  - _key: right_stick
+    _value: {fileID: 21300000, guid: 67e23cb7c8dedc14482254ff8f0fdf15, type: 2}
+  - _key: dpad
+    _value: {fileID: 21300000, guid: f8dbac104e8a5f54683e0bc535001c9b, type: 2}
+  - _key: dpad/horizontal
+    _value: {fileID: 21300000, guid: 2d728159cfcf9f94a8b699fd8b2e98cd, type: 2}
+  - _key: dpad/vertical
+    _value: {fileID: 21300000, guid: 9fd70d147cdbdb9408a03f651f1919ec, type: 2}
+  - _key: c
+    _value: {fileID: 21300000, guid: 90d3cea1d743f744988b83325443c2f7, type: 2}

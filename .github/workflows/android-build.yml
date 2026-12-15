@@ -1,0 +1,78 @@
+name: Build Android APK
+
+on:
+  # 手动触发：Actions 页面点 "Run workflow"
+  workflow_dispatch:
+    inputs:
+      unity_version:
+        description: 'Unity 版本（默认与工程一致）'
+        required: false
+        default: '2022.3.62f3'
+
+  # 推送 main/master 自动构建
+  push:
+    branches: [ main, master ]
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-android:
+    name: Build APK (Unity ${{ github.event.inputs.unity_version || '2022.3.62f3' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # GitHub 托管 runner 默认只有 ~14GB 空闲；Unity 镜像 + 导入 2.5G 资源 + 输出 APK 很容易爆盘
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: false          # 不用 runner 的 Android SDK，但删了也没关系；保守起见留着
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: false
+          swap-storage: true
+
+      - name: Cache Library (import results)
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('ProjectSettings/ProjectVersion.txt') }}-${{ github.sha }}
+          restore-keys: |
+            Library-Android-${{ hashFiles('ProjectSettings/ProjectVersion.txt') }}-
+
+      - name: Build APK with GameCI
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: ${{ github.event.inputs.unity_version || '2022.3.62f3' }}
+          targetPlatform: Android
+          buildMethod: AndroidBuilder.BuildApk
+          versioning: None
+          allowDirtyBuild: true
+
+      - name: Show build output
+        if: always()
+        run: |
+          ls -lh Build 2>/dev/null || echo "Build 目录不存在"
+          ls -lh Build/*.apk 2>/dev/null || true
+
+      - name: Upload APK artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: WorstClassEver-APK
+          path: |
+            Build/*.apk
+            Build/**/*.apk
+          if-no-files-found: error
+          retention-days: 30

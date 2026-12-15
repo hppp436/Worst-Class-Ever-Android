@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3faf763ade534d222b4449357f0cf9d8, type: 3}
+  m_Name: SteamController
+  m_EditorClassIdentifier:
+  _baseKeys:
+  - controller/steam_controller
+  _glyphs:
+  - _key: left_stick/horizontal
+    _value: {fileID: 21300000, guid: f2e8dd06b3af8284ab8b05dd30b24be3, type: 2}
+  - _key: left_stick/right
+    _value: {fileID: 21300000, guid: e93b16a355ef3874891cecff16a0a1ec, type: 2}
+  - _key: left_stick/left
+    _value: {fileID: 21300000, guid: 8b138a2377ea4a743ab328f6c17c2378, type: 2}
+  - _key: left_stick/vertical
+    _value: {fileID: 21300000, guid: f7c48d849c034894db04f820afd67392, type: 2}
+  - _key: left_stick/up
+    _value: {fileID: 21300000, guid: 75d1877b0ea844145bd35387baad44bf, type: 2}
+  - _key: left_stick/down
+    _value: {fileID: 21300000, guid: d6a26f5b24fce134e936ba6fd8983cbf, type: 2}
+  - _key: right_stick/horizontal
+    _value: {fileID: 21300000, guid: 17eef67125a619147b275c65a610f2fb, type: 2}
+  - _key: right_stick/right
+    _value: {fileID: 21300000, guid: 2dd1f4d0869c4b24e981b01a5ad721bb, type: 2}
+  - _key: right_stick/left
+    _value: {fileID: 21300000, guid: 4d2a3634e0faf8f4f97f0cb547862ed2, type: 2}
+  - _key: right_stick/vertical
+    _value: {fileID: 21300000, guid: 46b20721c92995643aef7f63338db4ac, type: 2}
+  - _key: right_stick/up
+    _value: {fileID: 21300000, guid: 580b65aee3727c2489c48efa4eea6ecc, type: 2}
+  - _key: right_stick/down
+    _value: {fileID: 21300000, guid: 9e6e94cc0b9bf154db3cbf6804417952, type: 2}
+  - _key: left_trigger
+    _value: {fileID: 21300000, guid: c64da74862ff2344099a5cc55e59be7c, type: 2}
+  - _key: right_trigger
+    _value: {fileID: 21300000, guid: aa697cc05c98aa049a01051bc384a088, type: 2}
+  - _key: a
+    _value: {fileID: 21300000, guid: 64e9830b7f4bdf345a5bd65da9470a4a, type: 2}
+  - _key: b
+    _value: {fileID: 21300000, guid: cceb8a0116dbc3340995ae490392388f, type: 2}
+  - _key: x
+    _value: {fileID: 21300000, guid: 73277030708da624b9fca4a7f970f3b4, type: 2}
+  - _key: y
+    _value: {fileID: 21300000, guid: 2e6ff03bdd0e42642951c70a9a986bd8, type: 2}
+  - _key: left_shoulder
+    _value: {fileID: 21300000, guid: 2f949f8f9eed0f346ba002a89b1da9af, type: 2}
+  - _key: right_shoulder
+    _value: {fileID: 21300000, guid: 03037edf30f9ba541b4866da0b55866d, type: 2}
+  - _key: select
+    _value: {fileID: 21300000, guid: 42fae23b1028e9247949738a619a16f8, type: 2}
+  - _key: start
+    _value: {fileID: 21300000, guid: 5c2efb8388fc3e940a50a9bdb40ba580, type: 2}
+  - _key: left_stick/button
+    _value: {fileID: 21300000, guid: c736173baad8b344abd34b4e9cabba35, type: 2}
+  - _key: right_stick/button
+    _value: {fileID: 21300000, guid: e2edbd8739c4e3a418cad24fbac6d5f4, type: 2}
+  - _key: dpad/up
+    _value: {fileID: 21300000, guid: 9b69df6940ae4564292828c870f54cbd, type: 2}
+  - _key: dpad/right
+    _value: {fileID: 21300000, guid: 6bb17d05825d97d4b991c4416812e3c0, type: 2}
+  - _key: dpad/down
+    _value: {fileID: 21300000, guid: 5140189e30f4f8643b501c8a36d438a2, type: 2}
+  - _key: dpad/left
+    _value: {fileID: 21300000, guid: 9574dcb3a2b755447b2ffcdcd976659b, type: 2}
+  - _key: left_stick
+    _value: {fileID: 21300000, guid: 2db5260227e1a3148b4a81916ab103bc, type: 2}
+  - _key: right_stick
+    _value: {fileID: 21300000, guid: 9040e3be4fc30704a847fdd95deb7c38, type: 2}
+  - _key: dpad
+    _value: {fileID: 21300000, guid: 64b93999bc5807549b02b3ad5a342705, type: 2}
+  - _key: dpad/horizontal
+    _value: {fileID: 21300000, guid: 46c9f975e26af1b41b4a43028735920d, type: 2}
+  - _key: dpad/vertical
+    _value: {fileID: 21300000, guid: 91260794175d9de4db118c950777f8e1, type: 2}

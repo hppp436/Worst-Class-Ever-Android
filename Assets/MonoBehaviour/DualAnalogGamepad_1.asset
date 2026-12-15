@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3faf763ade534d222b4449357f0cf9d8, type: 3}
+  m_Name: DualAnalogGamepad
+  m_EditorClassIdentifier:
+  _baseKeys:
+  - controller/template/gamepad
+  _glyphs:
+  - _key: left_stick/horizontal
+    _value: {fileID: 21300000, guid: ccbe8159307a08846861288ac018390d, type: 2}
+  - _key: left_stick/right
+    _value: {fileID: 21300000, guid: 8fd357cdfddf0494f80e9b53c2972951, type: 2}
+  - _key: left_stick/left
+    _value: {fileID: 21300000, guid: f7d443f85a7e84a498ceb04eb787f941, type: 2}
+  - _key: left_stick/vertical
+    _value: {fileID: 21300000, guid: fb004a47543c64e4889119c406fe6f6c, type: 2}
+  - _key: left_stick/up
+    _value: {fileID: 21300000, guid: 852b7de62cb0e534495c43ecc7c049d0, type: 2}
+  - _key: left_stick/down
+    _value: {fileID: 21300000, guid: 00e56573553d76b4991e570a70624c39, type: 2}
+  - _key: right_stick/horizontal
+    _value: {fileID: 21300000, guid: d3be5f71a60e5bc4594bd1ead13aa21e, type: 2}
+  - _key: right_stick/right
+    _value: {fileID: 21300000, guid: 2dcaf1f1f3758fe42ba1e68fcaba8098, type: 2}
+  - _key: right_stick/left
+    _value: {fileID: 21300000, guid: 7e63c706f40ab26438f5db41424d002b, type: 2}
+  - _key: right_stick/vertical
+    _value: {fileID: 21300000, guid: b9b1390770a46a245b623c12e3cc76bd, type: 2}
+  - _key: right_stick/up
+    _value: {fileID: 21300000, guid: e072922e57001b2439c01269d7674bac, type: 2}
+  - _key: right_stick/down
+    _value: {fileID: 21300000, guid: c4e36a83c0eec8b409d51c1b3636a32f, type: 2}
+  - _key: action/bottom_row_1
+    _value: {fileID: 21300000, guid: 95ba8a4a442694944bfb877aa4f6b731, type: 2}
+  - _key: action/bottom_row_2
+    _value: {fileID: 21300000, guid: ff67da1435f0f5b4e9ff8243ae61118b, type: 2}
+  - _key: action/bottom_row_3
+    _value: {fileID: 21300000, guid: d95622d525b2c3a48a6c346868d978d1, type: 2}
+  - _key: action/top_row_1
+    _value: {fileID: 21300000, guid: be7ee0fb0039494438e258c9a5af59c8, type: 2}
+  - _key: action/top_row_2
+    _value: {fileID: 21300000, guid: 34533a09589a03e46acb286c66ce6079, type: 2}
+  - _key: action/top_row_3
+    _value: {fileID: 21300000, guid: de09123e47d87cf46b5dbb7de67d7170, type: 2}
+  - _key: left_shoulder
+    _value: {fileID: 21300000, guid: 6050516f68d89e5408666d08786e206a, type: 2}
+  - _key: left_trigger
+    _value: {fileID: 21300000, guid: 1df455f6b5b6172478fe61791d6e2153, type: 2}
+  - _key: right_shoulder
+    _value: {fileID: 21300000, guid: b719cc2f8a8f8d44bae88c7f57c3c729, type: 2}
+  - _key: right_trigger
+    _value: {fileID: 21300000, guid: 0b474e3cdc230f24e8d11967c4227087, type: 2}
+  - _key: center_button_1
+    _value: {fileID: 21300000, guid: 3f33ca9319401f547a8cf96731034710, type: 2}
+  - _key: center_button_2
+    _value: {fileID: 21300000, guid: dc185b9466b842a4697530b5d0cabf69, type: 2}
+  - _key: center_button_3
+    _value: {fileID: 21300000, guid: b73e6e9e4fda87d49a4692d922a0ceb5, type: 2}
+  - _key: left_stick/button
+    _value: {fileID: 21300000, guid: abf8a28cc2d02264894c354d5857f4d5, type: 2}
+  - _key: right_stick/button
+    _value: {fileID: 21300000, guid: 40911d53223bcea4ca17565f23101ef0, type: 2}
+  - _key: dpad/up
+    _value: {fileID: 21300000, guid: d45fdd48660c2124fbc9c17caf65e669, type: 2}
+  - _key: dpad/right
+    _value: {fileID: 21300000, guid: 5fdddc4ebd40597478a990dab6df4002, type: 2}
+  - _key: dpad/down
+    _value: {fileID: 21300000, guid: 90e4674fdeb06d641ac2ee54e08dd5d0, type: 2}
+  - _key: dpad/left
+    _value: {fileID: 21300000, guid: 751695b77c9743c47bc7792f7fee4479, type: 2}
+  - _key: left_stick
+    _value: {fileID: 21300000, guid: c7b83fcb2e415734fb6eaf24b5d08d99, type: 2}
+  - _key: right_stick
+    _value: {fileID: 21300000, guid: 72f7cb7cccf2f55498f7c55b8ac29ffe, type: 2}
+  - _key: dpad
+    _value: {fileID: 21300000, guid: e0d4a80275f07504e928c022c101e55e, type: 2}
+  - _key: dpad/horizontal
+    _value: {fileID: 21300000, guid: 2102cda1391e44348a46a415835abbef, type: 2}
+  - _key: dpad/vertical
+    _value: {fileID: 21300000, guid: 77193dc9062a1d345847d8b60b1e6b36, type: 2}

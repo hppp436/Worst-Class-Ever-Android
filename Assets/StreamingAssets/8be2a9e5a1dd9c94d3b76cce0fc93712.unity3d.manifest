@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 1016940229
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: e6305d04c7e565ed84fc216470d5112b
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 2612ac43db082a73502ee80f2eceb73f
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: e6305d04c7e565ed84fc216470d5112b
+HashAppended: 0
+ClassTypes:
+- Class: 28
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Resources/Config/DoodleHome.png
+Dependencies: []

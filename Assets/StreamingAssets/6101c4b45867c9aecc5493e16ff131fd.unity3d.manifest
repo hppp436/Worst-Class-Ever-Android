@@ -1,0 +1,23 @@
+ManifestFileVersion: 0
+CRC: 2634230105
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: eb0a792b64658d6cc8c91d47f58051c0
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 923768aebf385ad86f7762daa8034951
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: eb0a792b64658d6cc8c91d47f58051c0
+HashAppended: 0
+ClassTypes:
+- Class: 213
+  Script: {instanceID: 0}
+- Class: 687078895
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Pack/UI/Atlas/Views/BattleMain/ItemBar/itemDurationFill.png
+- Assets/Pack/UI/Atlas/Views/BattleMain/ItemBar/itemDuritionBg.png
+Dependencies: []

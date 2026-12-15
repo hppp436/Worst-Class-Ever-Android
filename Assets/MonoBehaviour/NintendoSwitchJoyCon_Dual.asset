@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3faf763ade534d222b4449357f0cf9d8, type: 3}
+  m_Name: NintendoSwitchJoyCon_Dual
+  m_EditorClassIdentifier:
+  _baseKeys:
+  - controller/nintendo_switch_joy_con_dual
+  - controller/nintendo_switch2_joy_con_dual
+  _glyphs:
+  - _key: left_stick/horizontal
+    _value: {fileID: 21300000, guid: 6f91f5d1f0079024aa2f69766cf1d2fd, type: 2}
+  - _key: left_stick/right
+    _value: {fileID: 21300000, guid: 976810cbb46983d4d9689dc892cf02a3, type: 2}
+  - _key: left_stick/left
+    _value: {fileID: 21300000, guid: ba592d4b7abd84541b2d83d68c20dd6e, type: 2}
+  - _key: left_stick/vertical
+    _value: {fileID: 21300000, guid: 941ef6abd6d06934db7471eeb23d6e11, type: 2}
+  - _key: left_stick/up
+    _value: {fileID: 21300000, guid: a7cefb634b298874992223178f0de8cd, type: 2}
+  - _key: left_stick/down
+    _value: {fileID: 21300000, guid: ba221f4ee7027d44c94e4f1815faaf32, type: 2}
+  - _key: right_stick/horizontal
+    _value: {fileID: 21300000, guid: 1aabc45d25a324847956e5a90c71bc63, type: 2}
+  - _key: right_stick/right
+    _value: {fileID: 21300000, guid: ac3f56d447491a5449b1951a063d8516, type: 2}
+  - _key: right_stick/left
+    _value: {fileID: 21300000, guid: 4ca4e11506925714ebe206e161405839, type: 2}
+  - _key: right_stick/vertical
+    _value: {fileID: 21300000, guid: 026e344fd64d40448927dd7ad87d074a, type: 2}
+  - _key: right_stick/up
+    _value: {fileID: 21300000, guid: 782add9ff933ae046836d207ec416e91, type: 2}
+  - _key: right_stick/down
+    _value: {fileID: 21300000, guid: 22546e12f63a4bd4bbdd03a08e7303e7, type: 2}
+  - _key: b
+    _value: {fileID: 21300000, guid: 3450c58161e5c5944be5dbfe15820a0b, type: 2}
+  - _key: a
+    _value: {fileID: 21300000, guid: fb3aba760c22c434195f2b9a4e432f9e, type: 2}
+  - _key: y
+    _value: {fileID: 21300000, guid: e3c1d9de1e044e14281a674f3449e850, type: 2}
+  - _key: x
+    _value: {fileID: 21300000, guid: 7f9ce5fde040f6445aa6e370978141b5, type: 2}
+  - _key: l
+    _value: {fileID: 21300000, guid: c0aded80550f9a14fbdf8b2ba1729697, type: 2}
+  - _key: r
+    _value: {fileID: 21300000, guid: 4a8f623722ec5a541a81b473fabdd33d, type: 2}
+  - _key: zl
+    _value: {fileID: 21300000, guid: f0f79a8eb57f4e24b8e1e3fb92c668dd, type: 2}
+  - _key: zr
+    _value: {fileID: 21300000, guid: d6b3173dd54f5234e9d11be5fb8bf9bf, type: 2}
+  - _key: minus
+    _value: {fileID: 21300000, guid: 4e554f6ef4901d346b44c36ae42c6613, type: 2}
+  - _key: plus
+    _value: {fileID: 21300000, guid: 6a75d91f34df99644b426cee1327091e, type: 2}
+  - _key: capture
+    _value: {fileID: 21300000, guid: 7029292443c861c449f3ac63ad163690, type: 2}
+  - _key: home
+    _value: {fileID: 21300000, guid: 54a7fe586a34e2141af1a4510b67d714, type: 2}
+  - _key: left_stick/button
+    _value: {fileID: 21300000, guid: 246818bff113a2241a21132201c075ab, type: 2}
+  - _key: right_stick/button
+    _value: {fileID: 21300000, guid: 4a1a3209f2246e44c93d23f9cb2d2ccd, type: 2}
+  - _key: up_button
+    _value: {fileID: 21300000, guid: 7432a0b3a2cde1547b1766549e32acfb, type: 2}
+  - _key: right_button
+    _value: {fileID: 21300000, guid: 6e5c064d4d60d7b4fb8c3491fb3f715d, type: 2}
+  - _key: down_button
+    _value: {fileID: 21300000, guid: cf00dc28540ff504bacdb501894ad12c, type: 2}
+  - _key: left_button
+    _value: {fileID: 21300000, guid: 41bdbb7541d67904a98d85767c552f5c, type: 2}
+  - _key: left_sl
+    _value: {fileID: 21300000, guid: dadab52e79f3075408f5a12bd2da4e8c, type: 2}
+  - _key: left_sr
+    _value: {fileID: 21300000, guid: dadab52e79f3075408f5a12bd2da4e8c, type: 2}
+  - _key: right_sl
+    _value: {fileID: 21300000, guid: 268e7781c5db28244b40ef421a27b232, type: 2}
+  - _key: right_sr
+    _value: {fileID: 21300000, guid: 268e7781c5db28244b40ef421a27b232, type: 2}
+  - _key: left_stick
+    _value: {fileID: 21300000, guid: 171d0ef137e179a42b4cb09ec2373b1c, type: 2}
+  - _key: right_stick
+    _value: {fileID: 21300000, guid: 3479e486313be5942b5a0723655d3b11, type: 2}
+  - _key: dpad
+    _value: {fileID: 21300000, guid: 6d729657446213942a283bec940b34f8, type: 2}
+  - _key: dpad/horizontal
+    _value: {fileID: 21300000, guid: 14f06e7c21d86a544946e13c28763aea, type: 2}
+  - _key: dpad/vertical
+    _value: {fileID: 21300000, guid: c7507b8b4eb00c5438a7b2c387cfdf43, type: 2}
+  - _key: c
+    _value: {fileID: 21300000, guid: 93386ab114524824a8dde9e37a1cd3f3, type: 2}
+  - _key: left_mouse/horizontal
+    _value: {fileID: 21300000, guid: 7c65c3a1482451044a52e6aeaa6398c5, type: 2}
+  - _key: left_mouse/right
+    _value: {fileID: 21300000, guid: a7bf3cb9e54638941b8173de7884d24b, type: 2}
+  - _key: left_mouse/left
+    _value: {fileID: 21300000, guid: dbb6b13c06f3baf469020efc12cb4e82, type: 2}
+  - _key: left_mouse/vertical
+    _value: {fileID: 21300000, guid: 8f77bf75f785c8d4b8e5a282b1feff6c, type: 2}
+  - _key: left_mouse/up
+    _value: {fileID: 21300000, guid: cbb10ffcdaafca444a769d36df857eff, type: 2}
+  - _key: left_mouse/down
+    _value: {fileID: 21300000, guid: 2957272642188b94681d47721fa589df, type: 2}
+  - _key: left_mouse/all
+    _value: {fileID: 21300000, guid: 2904e330878a36c4bb130d301086bb1e, type: 2}
+  - _key: right_mouse/horizontal
+    _value: {fileID: 21300000, guid: 0338982087132574eb8a17f43ec98650, type: 2}
+  - _key: right_mouse/right
+    _value: {fileID: 21300000, guid: f66c3a84c77f07249aba9121ed14b7b5, type: 2}
+  - _key: right_mouse/left
+    _value: {fileID: 21300000, guid: 7b6a152ffa0cf0f47be5ef7f98fe2760, type: 2}
+  - _key: right_mouse/vertical
+    _value: {fileID: 21300000, guid: e6e7b62ddcdd11546a5f64f30e2f5e0e, type: 2}
+  - _key: right_mouse/up
+    _value: {fileID: 21300000, guid: c4bc10bc99dbb11428b9278ccf71e189, type: 2}
+  - _key: right_mouse/down
+    _value: {fileID: 21300000, guid: 2e98739433c472047957264af72cc5ec, type: 2}
+  - _key: right_mouse/all
+    _value: {fileID: 21300000, guid: 9044c400a2c0c394c923687ec921f026, type: 2}

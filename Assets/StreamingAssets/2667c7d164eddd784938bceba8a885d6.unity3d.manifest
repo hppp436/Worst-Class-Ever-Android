@@ -1,0 +1,27 @@
+ManifestFileVersion: 0
+CRC: 3670514283
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: f41ebf0ec9471631b937b48050bcede0
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: b90360021f95c293bf3f1bef88434a62
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: f41ebf0ec9471631b937b48050bcede0
+HashAppended: 0
+ClassTypes:
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Pack/Effects/Residue/Textures/mat_suixie.mat
+- Assets/Pack/Effects/Residue/Textures/Effect_stonex4.png
+Dependencies: []

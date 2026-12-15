@@ -1,0 +1,52 @@
+ManifestFileVersion: 0
+CRC: 2785362916
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 726b6c0836a8ff7cf738a3ed8c9a6b39
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: be3d2083788eaca9edde523904ed2ebf
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 726b6c0836a8ff7cf738a3ed8c9a6b39
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 108
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 0ae0b1e0d95d47cf96695b0872a45fa5, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 6df7c2c2a6fd2844d93569641c583cea, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Pack/Model/Content/SimpleObject/ShouDianTong/lambert1_Base_color.png
+- Assets/Pack/Model/Content/SimpleObject/ShouDianTong/lambert1_Normal_DirectX.png
+- Assets/Pack/Model/Content/SimpleObject/ShouDianTong/ShouDianTong2.mat
+- Assets/Pack/Model/Content/SimpleObject/ShouDianTong/ShouDianTong.prefab
+- Assets/Pack/Model/Content/SimpleObject/ShouDianTong/lambert1_Roughness.png
+- Assets/Pack/Model/Content/SimpleObject/ShouDianTong/ShouDianTong2.prefab
+- Assets/Pack/Model/Content/SimpleObject/ShouDianTong/ShouDianTong.mat
+- Assets/Pack/Model/Content/SimpleObject/ShouDianTong/lambert1_Mixed_AO.png
+Dependencies:
+- E:/Project/HNClass/SVN_2/Dev/Release/AssetBundle/Windows/ed80c0910d497900385edb5530e77593.unity3d

@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2e58462b0a84bc7c6af77dd9e00af98, type: 3}
+  m_Name: DoodleBrushSettings
+  m_EditorClassIdentifier:
+  homePictures:
+  - {fileID: 11400000, guid: df369f693c2fc6b4fa137e2f9115327f, type: 2}
+  - {fileID: 11400000, guid: 7efa4cbf62ef061449e2ff3971a2b8a8, type: 2}
+  - {fileID: 11400000, guid: 84464cbda0a15d64ea84eabfeadcefd8, type: 2}
+  - {fileID: 11400000, guid: 11e9b88e780513b4895bbf9e1e7ad5a4, type: 2}
+  - {fileID: 11400000, guid: 0d7e942cddbe8dc4190a530a75f140d9, type: 2}
+  - {fileID: 11400000, guid: a5dfaecc926e5444eace94b44e9e4c60, type: 2}
+  prankPictures:
+  - {fileID: 11400000, guid: 2013bd238aecedf4e94daa4b71eb21ce, type: 2}
+  - {fileID: 11400000, guid: 336b292dea565a044a2fc5ffcec467a4, type: 2}
+  - {fileID: 11400000, guid: bbaa3159144b5f34abfbf3eda1f148bb, type: 2}
+  - {fileID: 11400000, guid: 71eafe1a9fdd7a1428192585cb7350d2, type: 2}
+  - {fileID: 11400000, guid: ea0a2e409ecc58d41a02a1dc8cf11080, type: 2}
+  - {fileID: 11400000, guid: 2404cf0c82fce60428b338f520e0cc14, type: 2}
+  - {fileID: 11400000, guid: edc4dd08e73f1844ea22f1599ff12217, type: 2}
+  - {fileID: 11400000, guid: 7c67a2657973e914c9d67b6055038af2, type: 2}
+  - {fileID: 11400000, guid: c0929e1d7b4512d4fbf86e6283a08769, type: 2}
+  - {fileID: 11400000, guid: 4458f18aa99fa9841aeee9c2b0a0d5d0, type: 2}
+  - {fileID: 11400000, guid: 87eeb471bec2f7745a07d47691de6efb, type: 2}
+  - {fileID: 11400000, guid: f60bf17fd3f89aa46a92313a5b738262, type: 2}
+  itemPoolID: 130001
+  itemPictures:
+  - itemID: 6013
+    artwork: {fileID: 11400000, guid: 101c2eec8171ecb4ab75ae0cbc2e848c, type: 2}
+  - itemID: 6016
+    artwork: {fileID: 11400000, guid: 154d1e56b81bacf4099565c3d3dc4327, type: 2}
+  - itemID: 6018
+    artwork: {fileID: 11400000, guid: c65109034af65bc4e8d3b3829f980658, type: 2}
+  - itemID: 6019
+    artwork: {fileID: 11400000, guid: d4b82ddd3d5b28d4598639e35f5e565e, type: 2}
+  - itemID: 6100
+    artwork: {fileID: 11400000, guid: 86ef14d17605bef4497ae65fb3f82562, type: 2}
+  - itemID: 6101
+    artwork: {fileID: 11400000, guid: f6e3571e3c8f93345a22249a0953639c, type: 2}
+  - itemID: 6103
+    artwork: {fileID: 11400000, guid: 1f01168c1d7ed304d936e5e4cbb01d97, type: 2}
+  - itemID: 6105
+    artwork: {fileID: 11400000, guid: 2de234aca925e51469275cb468244f1a, type: 2}
+  - itemID: 6107
+    artwork: {fileID: 11400000, guid: b46d7553ff6f7794c80e63757c1a659e, type: 2}
+  - itemID: 6002
+    artwork: {fileID: 11400000, guid: 7a90d3bec34ee03429ef93786372e119, type: 2}
+  - itemID: 6007
+    artwork: {fileID: 11400000, guid: 0627c27fc77b5c84fa57420bb8ca5a71, type: 2}
+  - itemID: 6004
+    artwork: {fileID: 11400000, guid: 2cb819fd826f73f40a8452e263fac15d, type: 2}
+  - itemID: 6015
+    artwork: {fileID: 11400000, guid: 916224eea53c8574fae84ddce7fc746d, type: 2}
+  - itemID: 6001
+    artwork: {fileID: 11400000, guid: 6c6bfa22d745f5c47950e80e2190eb84, type: 2}
+  - itemID: 6003
+    artwork: {fileID: 11400000, guid: b42e6b1ceb8f6ea4faac0094a0786fdf, type: 2}
+  - itemID: 6014
+    artwork: {fileID: 11400000, guid: 236478e1c5aa9654a957aeaf0f65d0f1, type: 2}
+  - itemID: 6104
+    artwork: {fileID: 11400000, guid: aba5ad1a14411ba49a6dc162d302165c, type: 2}
+  brushStyle: 3
+  radius: 34
+  bristleContrast: 0.18
+  cursorPixelsPerInputUnit: 8
+  mouseSensitivityMultiplier: 1.5
+  samplesPerSecond: 60
+  audioMinSpeed: 12
+  audioMaxSpeed: 900

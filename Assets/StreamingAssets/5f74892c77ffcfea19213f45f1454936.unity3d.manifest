@@ -1,0 +1,20 @@
+ManifestFileVersion: 0
+CRC: 2094160663
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 939b624da18baf1b122c0ef6da25f671
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 958b54fb77cc0a35b3bf79f07d0e96ea
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 939b624da18baf1b122c0ef6da25f671
+HashAppended: 0
+ClassTypes:
+- Class: 74
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Pack/Model/Content/DianTi/Floor11Press.anim
+Dependencies: []

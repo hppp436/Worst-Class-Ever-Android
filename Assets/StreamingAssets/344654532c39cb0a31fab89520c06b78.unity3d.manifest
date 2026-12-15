@@ -1,0 +1,43 @@
+ManifestFileVersion: 0
+CRC: 2367082298
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 3c1943e5c56b84dc114da8762d1b96a6
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 4716fd38eb24e3087fbefd217bfd36b2
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 3c1943e5c56b84dc114da8762d1b96a6
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 65
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 9d1ecbdb2c7c49b7a4f4d5e6f708192a, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: b6d7f56f05e1bc54193723155f525810, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 4dc4d70f5758c5c4daed1098ccbc3f1a, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Pack/Model/Unit/SceneItem/StartClassRing.prefab
+Dependencies:
+- E:/Project/HNClass/SVN_2/Dev/Release/AssetBundle/Windows/2c965b9d7308155f580cede468ea305e.unity3d
+- E:/Project/HNClass/SVN_2/Dev/Release/AssetBundle/Windows/b67b3dad88224671e4e267be312feab9.unity3d
+- E:/Project/HNClass/SVN_2/Dev/Release/AssetBundle/Windows/d47aa2fffad14fde1bb1086b33113bd2.unity3d

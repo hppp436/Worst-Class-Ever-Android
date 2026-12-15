@@ -1,0 +1,31 @@
+fileFormatVersion: 2
+guid: 0875e48e72e9f1e4da1bcf93d93f57b5
+timeCreated: 1797157525
+licenseType: Free
+TrueTypeFontImporter:
+  serializedVersion: 4
+  externalObjects: {}
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Noto Sans
+  - FZCuYuan-M03S
+  - Noto Sans Thai
+  - Noto Sans Devanagari
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: df1985a19888af448967c6b7a3a0705d, type: 3}
+  - {fileID: 12800000, guid: b4b03329b83b01c4c99eef3743f49245, type: 3}
+  - {fileID: 12800000, guid: d817d8cfadc03014ab2a9821cefa4dde, type: 3}
+  customCharacters:
+  fontRenderingMode: 0
+  output:
+    hasEmptyFontData: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData:
+  assetBundleName: 4446a7574d94f909cd0898dbe0ecd855.unity3d
+  assetBundleVariant:

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42df1fbb20074d2851b5d1052fc0b906, type: 3}
+  m_Name: TaserSettings
+  m_EditorClassIdentifier:
+  projectilePrefab: {fileID: 1709254077376921, guid: 5b482a588a4831542a56f81184494614, type: 2}
+  trailMaterial: {fileID: 2100000, guid: dda9778ef1f8fef46bb6b4841c06323b, type: 2}
+  trailColor: {r: 0.4, g: 1, b: 0.19, a: 0.95}
+  characterHitEffectID: 100009
+  environmentHitEffectID: 100009
+  launchSound: 1307512572
+  hitSound: 641229432
+  aimFieldOfView: 35
+  aimTransitionSpeed: 160

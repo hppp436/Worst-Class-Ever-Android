@@ -1,0 +1,35 @@
+ManifestFileVersion: 0
+CRC: 3184208946
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 066b7cf94f7f404025d4aea77045f4b1
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 923768aebf385ad86f7762daa8034951
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 066b7cf94f7f404025d4aea77045f4b1
+HashAppended: 0
+ClassTypes:
+- Class: 213
+  Script: {instanceID: 0}
+- Class: 687078895
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/Pack/UI/Atlas/Views/BattleHud/buffbg.png
+- Assets/Pack/UI/Atlas/Views/BattleHud/MischiefFill.png
+- Assets/Pack/UI/Atlas/Views/BattleHud/skillfill.png
+- Assets/Pack/UI/Atlas/Views/BattleHud/AuthorityFill.png
+- Assets/Pack/UI/Atlas/Views/BattleHud/AuthorityFillBg.png
+- Assets/Pack/UI/Atlas/Views/BattleHud/ButtonBigBg.png
+- Assets/Pack/UI/Atlas/Views/BattleHud/bufffill.png
+- Assets/Pack/UI/Atlas/Views/BattleHud/mic_icon.png
+- Assets/Pack/UI/Atlas/Views/BattleHud/BalloonIcon.png
+- Assets/Pack/UI/Atlas/Views/BattleHud/BattleHud.png
+- Assets/Pack/UI/Atlas/Views/BattleHud/mic_icon_inside.png
+- Assets/Pack/UI/Atlas/Views/BattleHud/skillbg.png
+- Assets/Pack/UI/Atlas/Views/BattleHud/MischiefFillBg.png
+- Assets/Pack/UI/Atlas/Views/BattleHud/ButtonSmallBg.png
+Dependencies: []
