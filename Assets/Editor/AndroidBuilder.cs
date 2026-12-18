@@ -43,13 +43,41 @@ public static class AndroidBuilder
         PlayerSettings.Android.blitType = AndroidBlitType.Always;
 
         AssetDatabase.SaveAssets();
-        Debug.Log("[Port] Android 配置已应用：横屏 / ARM64 / Mono / " + PackageName);
+        Debug.Log("[Port] Android 配置已应用：横屏 / 架构=" + PlayerSettings.Android.targetArchitectures
+            + " / 后端=" + PlayerSettings.GetScriptingBackend(BuildTargetGroup.Android)
+            + " / minSdk=" + PlayerSettings.Android.minSdkVersion + " / " + PackageName);
     }
 
     [MenuItem("移植/2. 构建 APK", false, 2)]
     public static void BuildApk()
     {
+        // 关键：PlayerSettings.Android.* 写入的是「当前激活平台」对应的配置。
+        // CI 里工程刚检出时激活平台是 Standalone，直接设置会导致切到 Android 后
+        // AndroidTargetArchitectures 仍为 0（报 Target architecture not specified）。
+        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.Android)
+        {
+            bool switched = EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
+            Debug.Log("[Port] 切换激活平台到 Android: " + switched + "，当前=" + EditorUserBuildSettings.activeBuildTarget);
+        }
+
         ApplySettings();
+
+        // 二次兜底：若仍为空则强制写入并立即校验
+        if ((int)PlayerSettings.Android.targetArchitectures == 0)
+        {
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+            AssetDatabase.SaveAssets();
+        }
+        AndroidArchitecture arch = PlayerSettings.Android.targetArchitectures;
+        Debug.Log("[Port] 构建前校验：target=" + EditorUserBuildSettings.activeBuildTarget
+            + " arch=" + arch + " backend=" + PlayerSettings.GetScriptingBackend(BuildTargetGroup.Android));
+        if ((int)arch == 0)
+        {
+            Debug.LogError("[Port] Android 架构仍为空，终止构建");
+            if (Application.isBatchMode) EditorApplication.Exit(1);
+            return;
+        }
+
         EnsureScenes();
 
         if (!Directory.Exists(OutputDir)) Directory.CreateDirectory(OutputDir);

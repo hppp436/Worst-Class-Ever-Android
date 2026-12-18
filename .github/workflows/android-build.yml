@@ -39,8 +39,9 @@ jobs:
           docker-images: false
           swap-storage: true
 
-      - name: Cache Library (import results)
-        uses: actions/cache@v4
+      - name: Restore Library cache
+        id: cache
+        uses: actions/cache/restore@v4
         with:
           path: Library
           key: Library-Android-${{ hashFiles('ProjectSettings/ProjectVersion.txt') }}-${{ github.sha }}
@@ -59,6 +60,15 @@ jobs:
           buildMethod: AndroidBuilder.BuildApk
           versioning: None
           allowDirtyBuild: true
+
+      # 即使构建失败也把已完成的 Library 导入结果存起来，下次不再重跑 87 分钟导入
+      - name: Save Library cache
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('ProjectSettings/ProjectVersion.txt') }}-${{ github.sha }}
 
       - name: Show build output
         if: always()
