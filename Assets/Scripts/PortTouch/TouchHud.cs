@@ -55,6 +55,7 @@ public class TouchHud : MonoBehaviour
     private readonly List<Btn> _buttons = new List<Btn>();
     private readonly Dictionary<int, Vector2> _lookFingers = new Dictionary<int, Vector2>();
     private int _stickFinger = -1;
+    private int _exprFinger = -1;   // 按住「表情」键的手指：轮盘期间保持 HUD 与按键不放
 
     private class Btn
     {
@@ -100,6 +101,9 @@ public class TouchHud : MonoBehaviour
         _circle = MakeCircleSprite(128, false);
         _ring = MakeCircleSprite(128, true);
 
+        // 表情轮盘用 Input.mousePosition 相对轮盘圆心判定方向：触屏上靠它跟随按住表情键的手指
+        Input.simulateMouseWithTouches = true;
+
         var canvasGo = new GameObject("TouchCanvas", typeof(RectTransform));
         canvasGo.transform.SetParent(transform, false);
         _canvas = canvasGo.AddComponent<Canvas>();
@@ -134,6 +138,8 @@ public class TouchHud : MonoBehaviour
         AddBtn(eCmdType.Interect1, "互动", false, new Vector2(0.726f, 0.248f), 0.055f);
         AddBtn(eCmdType.UseItem, "道具", true, new Vector2(0.868f, 0.352f), 0.060f);
         AddBtn(eCmdType.ThrowItem, "投掷", false, new Vector2(0.952f, 0.452f), 0.052f);
+        // 表情轮盘：按住 → Down 打开；拖动 = 鼠标位置改方向；松开 → Release 确认选中项
+        AddBtn(eCmdType.ShowAnimations, "表情", true, new Vector2(0.752f, 0.420f), 0.050f);
         AddBtn(eCmdType.UIEscape, "菜单", false, new Vector2(0.952f, 0.900f), 0.040f);
 
         // 「名」：主菜单专属悬浮窗，可拖动，位置记到 PlayerPrefs
@@ -391,7 +397,15 @@ public class TouchHud : MonoBehaviour
 
         // 游戏内：BattleMain 存在，且没有暂停/设置/弹窗盖在上面
         if (battle)
+        {
+            // 表情轮盘：打开时游戏会把输入规则切到 Rule_Expression，CanReadGameplayInput 变 false。
+            // 但按住表情键的手指还负责「松开确认」，所以轮盘存在（含按住、关闭过渡）期间保持 HUD，
+            // 否则会被当成界面遮挡而隐藏按键并取消按压，轮盘刚开就被关掉。
+            if (_exprFinger >= 0 || IsUIOpen(ui, EUIWindowType.Expression))
+                return !AnyBlocker(ui, EUIWindowType.Expression) ? HudMode.Game : HudMode.None;
+
             return (canPlay && !AnyBlocker(ui, EUIWindowType.None)) ? HudMode.Game : HudMode.None;
+        }
 
         // 主菜单：Login 主界面；或者房间内打开的 Menu（此时 BattleMain 不存在，不是暂停）
         bool login = IsUIOpen(ui, EUIWindowType.Login);
@@ -495,6 +509,9 @@ public class TouchHud : MonoBehaviour
 
     private void OnBegan(int id, Vector2 pos)
     {
+        // 表情轮盘打开/选择期间只认按住「表情」的那根手指，其他触摸一律不响应
+        if (_exprFinger >= 0) return;
+
         // 1) 按钮优先
         for (int i = 0; i < _buttons.Count; i++)
         {
@@ -514,6 +531,7 @@ public class TouchHud : MonoBehaviour
                 }
                 else
                 {
+                    if (b.cmd == eCmdType.ShowAnimations) _exprFinger = id;
                     Press(b);
                 }
                 return;
@@ -650,6 +668,7 @@ public class TouchHud : MonoBehaviour
     {
         if (!b.pressed) { b.finger = -1; return; }
 
+        int fid = b.finger;
         bool action = b.IsAction;
         b.pressed = false;
         b.finger = -1;
@@ -673,6 +692,8 @@ public class TouchHud : MonoBehaviour
             }
             InputManager.Instance.TouchSendMsg(b.cmd, eClickType.Release, held);
         }
+
+        if (b.cmd == eCmdType.ShowAnimations && _exprFinger == fid) _exprFinger = -1;
     }
 
     private void OnRectTransformDimensionsChange() { if (_root != null && _stickBase != null) Rebuild(); }
