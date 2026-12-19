@@ -39,14 +39,18 @@ jobs:
           docker-images: false
           swap-storage: true
 
+      # 注意：不能用 hashFiles('ProjectSettings/ProjectVersion.txt') 做 key。
+      # Unity 打开工程后会给该文件补写 m_EditorVersionWithRevision，导致
+      # 运行中 save 算出的 hash 与下次 checkout 时 restore 算出的不一致，缓存永远 miss。
       - name: Restore Library cache
         id: cache
         uses: actions/cache/restore@v4
         with:
           path: Library
-          key: Library-Android-${{ hashFiles('ProjectSettings/ProjectVersion.txt') }}-${{ github.sha }}
+          key: Library-Android-2022.3.62f3-${{ github.sha }}
           restore-keys: |
-            Library-Android-${{ hashFiles('ProjectSettings/ProjectVersion.txt') }}-
+            Library-Android-2022.3.62f3-
+            Library-Android-70733490199fa57dfd2443884273537c8ee47c7876a8b76bba4e35fffa5edb37-
 
       - name: Build APK with GameCI
         uses: game-ci/unity-builder@v4
@@ -68,7 +72,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: Library
-          key: Library-Android-${{ hashFiles('ProjectSettings/ProjectVersion.txt') }}-${{ github.sha }}
+          key: Library-Android-2022.3.62f3-${{ github.sha }}
 
       - name: Show build output
         if: always()
