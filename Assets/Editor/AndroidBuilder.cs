@@ -33,9 +33,11 @@ public static class AndroidBuilder
         PlayerSettings.use32BitDisplayBuffer = true;
         PlayerSettings.resizableWindow = true;
 
-        // 反编译工程用 Mono：构建快、不裁剪反射（TouchHud 反射读 UIManager._instance）
-        PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.Mono2x);
+        // Unity 2022.3 的 Android Mono 后端不支持 ARM64（只允许 ARMv7）；
+        // 要 ARM64 必须用 IL2CPP，并把裁剪关掉，保住 TouchHud 的反射读取
+        PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+        PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.Android, ManagedStrippingLevel.Disabled);
         PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
         PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
         PlayerSettings.Android.forceInternetPermission = true;
