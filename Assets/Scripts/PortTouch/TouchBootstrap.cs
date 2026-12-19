@@ -28,6 +28,5 @@ public static class TouchBootstrap
         }
 
         NicknamePanel.EnsureCreated();
-        PortDiagnostics.EnsureCreated();
     }
 }

@@ -56,27 +56,10 @@ public class LoadingUI : MonoBehaviour
 	{
 		float num = ((mLoadProgress != null) ? mLoadProgress.value : 0f);
 		string text = "Loading " + (num * 100f).ToString("F0") + "%";
-		if (!string.IsNullOrEmpty(GameRoot.DebugInitStage))
-		{
-			text = text + "  [Init] " + GameRoot.DebugInitStage;
-		}
-		if (!string.IsNullOrEmpty(SceneManager.DebugStage))
-		{
-			text = text + "  [Load] " + SceneManager.DebugStage;
-		}
-		if (!string.IsNullOrEmpty(GameRoot.DebugInitError))
-		{
-			text = text + "\nINIT-ERROR: " + GameRoot.DebugInitError;
-		}
-		if (!string.IsNullOrEmpty(SceneManager.LastError))
-		{
-			text = text + "\nERROR: " + SceneManager.LastError;
-		}
 		GUIStyle gUIStyle = new GUIStyle(GUI.skin.label);
 		gUIStyle.fontSize = Mathf.Max(20, Screen.height / 32);
 		gUIStyle.wordWrap = true;
-		bool flag = !string.IsNullOrEmpty(GameRoot.DebugInitError) || !string.IsNullOrEmpty(SceneManager.LastError);
-		gUIStyle.normal.textColor = (flag ? Color.red : Color.yellow);
+		gUIStyle.normal.textColor = Color.yellow;
 		GUI.Label(new Rect(16f, 16f, Screen.width - 32f, Screen.height * 0.4f), text, gUIStyle);
 	}
 }
