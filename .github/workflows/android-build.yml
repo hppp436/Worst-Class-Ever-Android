@@ -36,8 +36,15 @@ jobs:
           dotnet: true
           haskell: true
           large-packages: true
-          docker-images: false
+          docker-images: true
           swap-storage: true
+
+      - name: Extra disk cleanup
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/swift /usr/lib/jvm /opt/microsoft/msedge /usr/share/az_15.6.1 /home/runner/.rustup /opt/az /usr/local/aws-cli /opt/actionarchivecache 2>/dev/null || true
+          sudo docker system prune -af --volumes 2>/dev/null || true
+          df -h /
 
       # 注意：不能用 hashFiles('ProjectSettings/ProjectVersion.txt') 做 key。
       # Unity 打开工程后会给该文件补写 m_EditorVersionWithRevision，导致
