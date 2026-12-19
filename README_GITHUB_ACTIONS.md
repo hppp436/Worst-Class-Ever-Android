@@ -57,3 +57,19 @@ git push -u origin main
 - 如果报 license 错误：检查 `UNITY_LICENSE` 是否是完整 `.ulf`（含 `<?xml` 头尾）。
 - 如果 APK 过大（>2 GB）：把 `Assets/Scenes/level1..level32` 这些重复场景目录从仓库删掉可再减 600 MB
   （它们是 AssetRipper 从 StreamingAssets 解出来的副本，运行时用的是 StreamingAssets 里的 bundle）。
+
+## ARM64 (IL2CPP) 第三方 DLL 修补说明
+
+2022.3 Android 的 Mono 后端仅支持 ARMv7；要 ARM64 必须 IL2CPP。
+IL2CPP 代码生成曾因两个第三方 DLL 的元数据报错，已用 Mono.Cecil 做最小修补（不改变逻辑）：
+
+1. `Assets/Plugins/0Harmony.dll`：删除 `IntPtr`/`UIntPtr` 类型字段的 Constant 元数据
+   （`MonoMod.Core.Interop.CoreCLR/V60/RelativeFixupPointer::FIXUP_POINTER_INDIRECTION`、
+   `MonoMod.Utils.DynamicReferenceManager::RefValueCell/ValueTypeCell`），
+   否则 IL2CPP 报 `Cannot create a constant value for types of System.IntPtr`。
+   这些 const 在 IL 里已内联，运行时行为不变。
+2. `Assets/Plugins/Rewired_Core.dll`：移除 `Rewired.Controller/Axis` 中
+   显式覆盖 `Rewired.Controller/Element.excludeFromPolling` 的重复方法及属性条目
+   （`Rewired.Controller.Element.get/set_excludeFromPolling`），
+   否则 IL2CPP 建 vtable 时报 “base method ... implemented both by ...”。
+   Axis 自身的 `get_excludeFromPolling/set_excludeFromPolling` 仍正常覆盖基类，逻辑等价。
