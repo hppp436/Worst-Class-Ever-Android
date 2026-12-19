@@ -656,6 +656,13 @@ public class TouchHud : MonoBehaviour
         if (b.img != null) b.img.color = new Color(1f, 1f, 1f, a);
     }
 
+    /// <summary>菜单键在游戏内应派发 eCmdType.Menu（暂停菜单），在界面上应派发 UIEscape（返回）。</summary>
+    private eCmdType CmdOf(Btn b)
+    {
+        if (b.cmd == eCmdType.UIEscape && _mode == HudMode.Game) return eCmdType.Menu;
+        return b.cmd;
+    }
+
     private void Press(Btn b)
     {
         b.pressed = true;
@@ -664,9 +671,10 @@ public class TouchHud : MonoBehaviour
 
         if (b.IsAction) return;   // 功能键不映射游戏输入
 
-        if (pollButtons) TouchInputBridge.SetButton(b.cmd.ToString(), true);
+        eCmdType cmd = CmdOf(b);
+        if (pollButtons) TouchInputBridge.SetButton(cmd.ToString(), true);
         if (sendMessages && InputManager.Instance != null)
-            InputManager.Instance.TouchSendMsg(b.cmd, eClickType.Down, 0f);
+            InputManager.Instance.TouchSendMsg(cmd, eClickType.Down, 0f);
     }
 
     private void Release(Btn b) { EndBtn(b, true); }
@@ -691,16 +699,17 @@ public class TouchHud : MonoBehaviour
         }
 
         float held = Mathf.Max(0f, Time.unscaledTime - b.pressTime);
-        if (pollButtons) TouchInputBridge.SetButton(b.cmd.ToString(), false);
+        eCmdType cmd = CmdOf(b);
+        if (pollButtons) TouchInputBridge.SetButton(cmd.ToString(), false);
         if (sendMessages && InputManager.Instance != null)
         {
             // 轻点也补一次 Hold/Click，保证走「按住」判定的动作能触发
             if (fire && !b.hold)
             {
-                InputManager.Instance.TouchSendMsg(b.cmd, eClickType.Hold, 0.12f);
-                InputManager.Instance.TouchSendMsg(b.cmd, eClickType.Click, held);
+                InputManager.Instance.TouchSendMsg(cmd, eClickType.Hold, 0.12f);
+                InputManager.Instance.TouchSendMsg(cmd, eClickType.Click, held);
             }
-            InputManager.Instance.TouchSendMsg(b.cmd, eClickType.Release, held);
+            InputManager.Instance.TouchSendMsg(cmd, eClickType.Release, held);
         }
 
         if (b.cmd == eCmdType.ShowAnimations && _exprFinger == fid) _exprFinger = -1;

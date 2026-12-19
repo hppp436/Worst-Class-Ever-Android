@@ -87,24 +87,47 @@ public class SceneManager : MonoSingletonT<SceneManager>
 	{
 		base.OnInit();
 		Assembly[] assemblies = GameRoot.Inst.Assemblies;
+		if (assemblies == null)
+		{
+			assemblies = AppDomain.CurrentDomain.GetAssemblies();
+		}
 		for (int i = 0; i < assemblies.Length; i++)
 		{
-			Type[] types = assemblies[i].GetTypes();
-			foreach (Type type in types)
+			Type[] types;
+			try
 			{
-				object[] customAttributes = type.GetCustomAttributes(inherit: true);
-				if (customAttributes.Length == 0)
+				types = assemblies[i].GetTypes();
+			}
+			catch (ReflectionTypeLoadException rtle)
+			{
+				types = rtle.Types;
+			}
+			catch (Exception ex)
+			{
+				Debug.LogWarning("[Port] 扫描程序集失败，跳过 " + assemblies[i].GetName().Name + ": " + ex.Message);
+				continue;
+			}
+			if (types == null) continue;
+			for (int t = 0; t < types.Length; t++)
+			{
+				Type type = types[t];
+				if (type == null) continue;
+				try
 				{
-					continue;
-				}
-				int num = customAttributes.Length;
-				for (int k = 0; k < num; k++)
-				{
-					if (customAttributes[k] is SceneAttribute sceneAttribute)
+					object[] customAttributes = type.GetCustomAttributes(inherit: true);
+					int num = customAttributes.Length;
+					for (int k = 0; k < num; k++)
 					{
-						AbstractScene scene = Activator.CreateInstance(type) as AbstractScene;
-						Register(scene, sceneAttribute.SceneKind);
+						if (customAttributes[k] is SceneAttribute sceneAttribute)
+						{
+							AbstractScene scene = Activator.CreateInstance(type) as AbstractScene;
+							if (scene != null) Register(scene, sceneAttribute.SceneKind);
+						}
 					}
+				}
+				catch (Exception ex2)
+				{
+					Debug.LogWarning("[Port] 注册场景类型失败 " + type.FullName + ": " + ex2.Message);
 				}
 			}
 		}
