@@ -68,8 +68,7 @@ IL2CPP 代码生成曾因两个第三方 DLL 的元数据报错，已用 Mono.Ce
    `MonoMod.Utils.DynamicReferenceManager::RefValueCell/ValueTypeCell`），
    否则 IL2CPP 报 `Cannot create a constant value for types of System.IntPtr`。
    这些 const 在 IL 里已内联，运行时行为不变。
-2. `Assets/Plugins/Rewired_Core.dll`：移除 `Rewired.Controller/Axis` 中
-   显式覆盖 `Rewired.Controller/Element.excludeFromPolling` 的重复方法及属性条目
-   （`Rewired.Controller.Element.get/set_excludeFromPolling`），
-   否则 IL2CPP 建 vtable 时报 “base method ... implemented both by ...”。
-   Axis 自身的 `get_excludeFromPolling/set_excludeFromPolling` 仍正常覆盖基类，逻辑等价。
+2. `Assets/Plugins/Rewired_Core.dll`（311 处）与 `Assets/Plugins/Rewired_Windows.dll`（26 处）：
+   删除所有“带点号方法名、显式覆盖基类虚方法、且 IL 只是 `callvirt 同名正常重写方法` 转发”的重复方法及对应属性条目，
+   否则 IL2CPP 建 vtable 时报 “base method ... implemented both by A::X and A::Base.X”。
+   正常重写方法（如 `get_excludeFromPolling`、`get_elementCapacity`、`get_deviceCount`）全部保留，转发目标即它们，逻辑等价。
