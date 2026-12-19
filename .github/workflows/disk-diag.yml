@@ -1,0 +1,30 @@
+name: Disk diag
+
+on:
+  workflow_dispatch:
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: false
+          swap-storage: true
+      - name: Report disk usage
+        run: |
+          echo "=== df ==="; df -h /
+          echo "=== top / level1 ==="; du -xh --max-depth=1 / 2>/dev/null | sort -h | tail -12
+          echo "=== top /usr level2 ==="; du -xh --max-depth=2 /usr 2>/dev/null | sort -h | tail -15
+          echo "=== top /opt level2 ==="; du -xh --max-depth=2 /opt 2>/dev/null | sort -h | tail -15
+          echo "=== top /var level2 ==="; du -xh --max-depth=2 /var 2>/dev/null | sort -h | tail -12
+          echo "=== top /home level3 ==="; du -xh --max-depth=3 /home 2>/dev/null | sort -h | tail -12
+          echo "=== repo ==="; du -sh .git Assets 2>/dev/null
