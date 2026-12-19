@@ -67,38 +67,51 @@ public class PortBundleBootstrap : MonoBehaviour
     {
         _root = RootDir;
         string marker = Path.Combine(_root, ".ready");
+        bool needExtract = true;
         try
         {
             if (File.Exists(marker))
             {
                 _done = s_names.Length;
-                Done();
-                yield break;
-            }
-            if (Directory.Exists(_root)) Directory.Delete(_root, true);
-            Directory.CreateDirectory(_root);
-
-            _baseUrl = Application.streamingAssetsPath;
-            while (_baseUrl.EndsWith("/")) _baseUrl = _baseUrl.Substring(0, _baseUrl.Length - 1);
-            _nextIndex = 0;
-            _done = 0;
-            _error = null;
-            _remainingWorkers = Workers;
-            for (int i = 0; i < Workers; i++) StartCoroutine(Worker());
-            while (_remainingWorkers > 0) yield return null;
-            if (string.IsNullOrEmpty(_error))
-            {
-                File.WriteAllText(marker, "ok");
-                Debug.Log("[Port] 资源包解压完成：" + _done + " 个 -> " + _root);
+                needExtract = false;
             }
             else
             {
-                Debug.LogError("[Port] 资源包解压失败：" + _error);
+                if (Directory.Exists(_root)) Directory.Delete(_root, true);
+                Directory.CreateDirectory(_root);
+                _baseUrl = Application.streamingAssetsPath;
+                while (_baseUrl.EndsWith("/")) _baseUrl = _baseUrl.Substring(0, _baseUrl.Length - 1);
+                _nextIndex = 0;
+                _done = 0;
+                _error = null;
+                _remainingWorkers = Workers;
             }
         }
         catch (Exception e)
         {
             Debug.LogError("[Port] 资源包引导异常：" + e);
+            Done();
+            yield break;
+        }
+
+        if (!needExtract)
+        {
+            Done();
+            yield break;
+        }
+
+        for (int i = 0; i < Workers; i++) StartCoroutine(Worker());
+        while (_remainingWorkers > 0) yield return null;
+
+        if (string.IsNullOrEmpty(_error))
+        {
+            try { File.WriteAllText(marker, "ok"); }
+            catch (Exception e) { Debug.LogWarning("[Port] 写标记失败：" + e.Message); }
+            Debug.Log("[Port] 资源包解压完成：" + _done + " 个 -> " + _root);
+        }
+        else
+        {
+            Debug.LogError("[Port] 资源包解压失败：" + _error);
         }
         Done();
     }
@@ -121,33 +134,21 @@ public class PortBundleBootstrap : MonoBehaviour
             bool ok = false;
             for (int attempt = 0; attempt < 3 && !ok; attempt++)
             {
-                if (File.Exists(dest) && new FileInfo(dest).Length > 0) { ok = true; break; }
-                UnityWebRequest req = null;
-                try
+                if (FileExistsNonEmpty(dest)) { ok = true; break; }
+                UnityWebRequest req = UnityWebRequest.Get(_baseUrl + "/" + name);
+                req.timeout = 180;
+                var dh = new DownloadHandlerFile(dest);
+                dh.removeFileOnAbort = true;
+                req.downloadHandler = dh;
+                yield return req.SendWebRequest();
+                ok = req.result == UnityWebRequest.Result.Success && FileExistsNonEmpty(dest);
+                if (!ok)
                 {
-                    req = UnityWebRequest.Get(_baseUrl + "/" + name);
-                    req.timeout = 180;
-                    var dh = new DownloadHandlerFile(dest);
-                    dh.removeFileOnAbort = true;
-                    req.downloadHandler = dh;
-                    yield return req.SendWebRequest();
-                    ok = req.result == UnityWebRequest.Result.Success && File.Exists(dest) && new FileInfo(dest).Length > 0;
-                    if (!ok)
-                    {
-                        string err = req.error;
-                        Debug.LogWarning("[Port] 解压失败(" + attempt + ") " + name + " : " + err);
-                        try { if (File.Exists(dest)) File.Delete(dest); } catch { }
-                    }
+                    string err = req.error;
+                    Debug.LogWarning("[Port] 解压失败(" + attempt + ") " + name + " : " + err);
+                    TryDelete(dest);
                 }
-                catch (Exception e)
-                {
-                    Debug.LogWarning("[Port] 解压异常(" + attempt + ") " + name + " : " + e.Message);
-                    try { if (File.Exists(dest)) File.Delete(dest); } catch { }
-                }
-                finally
-                {
-                    if (req != null) req.Dispose();
-                }
+                req.Dispose();
                 if (!ok) yield return null;
             }
             if (!ok)
@@ -158,6 +159,18 @@ public class PortBundleBootstrap : MonoBehaviour
             _done++;
         }
         _remainingWorkers--;
+    }
+
+    private static bool FileExistsNonEmpty(string path)
+    {
+        try { return File.Exists(path) && new FileInfo(path).Length > 0; }
+        catch { return false; }
+    }
+
+    private static void TryDelete(string path)
+    {
+        try { if (File.Exists(path)) File.Delete(path); }
+        catch { }
     }
 
     private void OnGUI()
