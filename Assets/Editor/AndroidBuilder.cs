@@ -33,11 +33,11 @@ public static class AndroidBuilder
         PlayerSettings.use32BitDisplayBuffer = true;
         PlayerSettings.resizableWindow = true;
 
-        // Unity 2022.3 的 Android Mono 后端不支持 ARM64（只允许 ARMv7）；
-        // 要 ARM64 必须用 IL2CPP，并把裁剪关掉，保住 TouchHud 的反射读取
-        PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
-        PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
-        PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.Android, ManagedStrippingLevel.Disabled);
+        // IL2CPP 代码生成会被 0Harmony(MonoMod 指针常量) 与旧版 Rewired 的元数据卡住，
+        // 且 Mono 在 2022.3 Android 只支持 ARMv7（32 位也能在 arm64 设备/Winlator 上运行）。
+        // 改用 Mono + ARMv7：编译快、反射与 unsafe/指针代码全部兼容，TouchHud 的反射读取也无需保裁剪。
+        PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.Mono2x);
+        PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7;
         PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel24;
         PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
         PlayerSettings.Android.forceInternetPermission = true;
@@ -67,7 +67,7 @@ public static class AndroidBuilder
         // 二次兜底：若仍为空则强制写入并立即校验
         if ((int)PlayerSettings.Android.targetArchitectures == 0)
         {
-            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARMv7;
             AssetDatabase.SaveAssets();
         }
         AndroidArchitecture arch = PlayerSettings.Android.targetArchitectures;
