@@ -49,6 +49,25 @@ public static class AndroidBuilder
         PlayerSettings.Android.forceSDCardPermission = true;
         PlayerSettings.Android.blitType = AndroidBlitType.Always;
 
+        // 固定 OpenGL ES 3，禁用 Vulkan：移植工程的 URP 自定义 RendererFeature / 后处理在部分机型
+        // 的 Vulkan 驱动下会导致相机输出黑屏（3D 不显示、UI 仍可见），GLES3 兼容性最好。
+        try
+        {
+            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
+            PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,
+                new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 });
+            Debug.Log("[Port] Android Graphics API 固定为 OpenGLES3");
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("[Port] 设置 Graphics API 失败: " + e.Message);
+        }
+
+        // 运行时通过 Shader.Find 取用的 URP/内置着色器补进 Always Included Shaders，
+        // 避免 AssetBundle 之外的运行时材质拿不到 shader。
+        try { EnsureAlwaysIncludedShaders(); }
+        catch (Exception e) { Debug.LogWarning("[Port] 补充 Always Included Shaders 失败: " + e.Message); }
+
         AssetDatabase.SaveAssets();
         Debug.Log("[Port] Android 配置已应用：横屏 / 架构=" + PlayerSettings.Android.targetArchitectures
             + " / 后端=" + PlayerSettings.GetScriptingBackend(BuildTargetGroup.Android)
@@ -352,6 +371,56 @@ public static class AndroidBuilder
 
         if (AssetDatabase.IsValidFolder(stubDir)) AssetDatabase.DeleteAsset(stubDir);
         AssetDatabase.Refresh();
+    }
+
+    private static void EnsureAlwaysIncludedShaders()
+    {
+        string[] names =
+        {
+            "Universal Render Pipeline/Lit",
+            "Universal Render Pipeline/Unlit",
+            "Universal Render Pipeline/Simple Lit",
+            "Universal Render Pipeline/Particles/Lit",
+            "Universal Render Pipeline/Particles/Unlit",
+            "Sprites/Default",
+            "Unlit/Texture",
+            "Unlit/Color",
+            "UI/Default"
+        };
+
+        var objs = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/GraphicsSettings.asset");
+        if (objs == null || objs.Length == 0) { Debug.LogWarning("[Port] 找不到 GraphicsSettings.asset"); return; }
+        var so = new SerializedObject(objs[0]);
+        var arr = so.FindProperty("m_AlwaysIncludedShaders");
+        if (arr == null || !arr.isArray) { Debug.LogWarning("[Port] 找不到 m_AlwaysIncludedShaders"); return; }
+
+        var existing = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        for (int i = 0; i < arr.arraySize; i++)
+        {
+            var o = arr.GetArrayElementAtIndex(i).objectReferenceValue;
+            if (o == null) continue;
+            string gp = AssetDatabase.GetAssetPath(o);
+            if (!string.IsNullOrEmpty(gp)) existing.Add(gp);
+        }
+
+        int added = 0;
+        for (int i = 0; i < names.Length; i++)
+        {
+            Shader sh = Shader.Find(names[i]);
+            if (sh == null) { Debug.LogWarning("[Port] 找不到着色器: " + names[i]); continue; }
+            string path = AssetDatabase.GetAssetPath(sh);
+            if (string.IsNullOrEmpty(path) || existing.Contains(path)) continue;
+            arr.InsertArrayElementAtIndex(arr.arraySize);
+            arr.GetArrayElementAtIndex(arr.arraySize - 1).objectReferenceValue = sh;
+            existing.Add(path);
+            added++;
+        }
+        if (added > 0)
+        {
+            so.ApplyModifiedPropertiesWithoutUndo();
+            AssetDatabase.SaveAssets();
+        }
+        Debug.Log("[Port] Always Included Shaders 补充 " + added + " 个");
     }
 
     private static bool IsSceneAsset(string ap)

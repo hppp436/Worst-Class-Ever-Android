@@ -51,6 +51,9 @@ public class TouchHud : MonoBehaviour
 
     private HudMode _mode = HudMode.None;
     private bool _modeInit;
+    private int _lastW, _lastH;
+    public static string RuntimeError = "";
+    public static string DebugInfo = "";
 
     private readonly List<Btn> _buttons = new List<Btn>();
     private readonly Dictionary<int, Vector2> _lookFingers = new Dictionary<int, Vector2>();
@@ -109,22 +112,11 @@ public class TouchHud : MonoBehaviour
         _canvas = canvasGo.AddComponent<Canvas>();
         _canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         _canvas.sortingOrder = 900;
-        canvasGo.AddComponent<GraphicRaycaster>().enabled = false;   // HUD 不拦截游戏 UI 点击
+        // 主画布开 Raycaster：只有悬浮窗 Image 设 raycastTarget=true 用来吃掉点击，
+        // 其余 HUD 元素均 raycastTarget=false，不拦截下层游戏 UI。
+        canvasGo.AddComponent<GraphicRaycaster>();
         _root = canvasGo.GetComponent<RectTransform>();
-
-        // 悬浮窗单独一层：排序高于主菜单(500) 且打开 GraphicRaycaster，
-        // 点到悬浮窗时由 EventSystem 吃掉，不会同时触发下层按钮。
-        var floatGo = new GameObject("FloatLayer", typeof(RectTransform));
-        floatGo.transform.SetParent(canvasGo.transform, false);
-        _floatRoot = floatGo.GetComponent<RectTransform>();
-        _floatRoot.anchorMin = Vector2.zero;
-        _floatRoot.anchorMax = Vector2.one;
-        _floatRoot.offsetMin = Vector2.zero;
-        _floatRoot.offsetMax = Vector2.zero;
-        var floatCanvas = floatGo.AddComponent<Canvas>();
-        floatCanvas.overrideSorting = true;
-        floatCanvas.sortingOrder = 950;
-        floatGo.AddComponent<GraphicRaycaster>();
+        _floatRoot = _root;
 
         _stickBase = NewImage("StickBase", _root, _ring, new Color(1f, 1f, 1f, 0.18f), out _stickBaseImg);
         _stickKnob = NewImage("StickKnob", _root, _circle, new Color(1f, 1f, 1f, 0.42f), out _stickKnobImg);
@@ -158,9 +150,10 @@ public class TouchHud : MonoBehaviour
     private void AddFloat(string label, System.Action onClick, Vector2 pos, float r)
     {
         Image img;
-        var rt = NewImage("Float_" + label, _floatRoot, _ring, new Color(1f, 1f, 1f, 0.22f), out img);
+        var rt = NewImage("Float_" + label, _root, _ring, new Color(1f, 1f, 1f, 0.22f), out img);
+        rt.SetAsLastSibling();
         img.color = new Color(1f, 1f, 1f, 0.30f);
-        img.raycastTarget = true;   // 打开 Raycaster 的那一层，用来吃掉点击
+        img.raycastTarget = true;   // 主画布 Raycaster 只让悬浮窗吃掉点击
         AddLabel(rt, label);
         _buttons.Add(new Btn
         {
@@ -259,7 +252,9 @@ public class TouchHud : MonoBehaviour
 
     private void Rebuild()
     {
-        _unit = Mathf.Min(Screen.width, Screen.height);
+        _lastW = Screen.width;
+        _lastH = Screen.height;
+        _unit = Mathf.Min(_lastW, _lastH);
 
         float sr = _unit * stickRadiusRatio;
         Vector2 sc = new Vector2(stickCenter.x * Screen.width, stickCenter.y * Screen.height);
@@ -421,21 +416,36 @@ public class TouchHud : MonoBehaviour
 
     private void Update()
     {
-        // 改名面板打开时，整块 HUD 让位，避免误触摇杆/视角/悬浮窗
-        if (NicknamePanel.IsOpen)
+        try
         {
-            ApplyMode(HudMode.None);
-            if (TouchInputBridge.MoveVector != Vector2.zero) TouchInputBridge.ReleaseAll();
-            return;
+            // 启动/旋转/隐藏系统栏后 Screen 尺寸会变化；必须重新布局，否则按钮缩小且偏移、悬浮窗跑出屏幕。
+            if (Screen.width != _lastW || Screen.height != _lastH) Rebuild();
+
+            // 改名面板打开时，整块 HUD 让位，避免误触摇杆/视角/悬浮窗
+            if (NicknamePanel.IsOpen)
+            {
+                ApplyMode(HudMode.None);
+                if (TouchInputBridge.MoveVector != Vector2.zero) TouchInputBridge.ReleaseAll();
+                RuntimeError = "";
+                return;
+            }
+
+            HudMode mode = ResolveMode();
+            ApplyMode(mode);
+            RuntimeError = "";
+            DebugInfo = "mode=" + mode + " " + Screen.width + "x" + Screen.height;
+
+            if (mode == HudMode.None) return;
+
+            if (!Application.isMobilePlatform) HandleMouse();
+            else HandleTouches();
         }
-
-        HudMode mode = ResolveMode();
-        ApplyMode(mode);
-
-        if (mode == HudMode.None) return;
-
-        if (!Application.isMobilePlatform) HandleMouse();
-        else HandleTouches();
+        catch (System.Exception e)
+        {
+            RuntimeError = e.GetType().Name + ": " + e.Message;
+            DebugInfo = "mode=ERR " + Screen.width + "x" + Screen.height;
+            try { ApplyMode(HudMode.None); } catch { }
+        }
     }
 
     private void ApplyMode(HudMode mode)
@@ -696,5 +706,4 @@ public class TouchHud : MonoBehaviour
         if (b.cmd == eCmdType.ShowAnimations && _exprFinger == fid) _exprFinger = -1;
     }
 
-    private void OnRectTransformDimensionsChange() { if (_root != null && _stickBase != null) Rebuild(); }
 }
