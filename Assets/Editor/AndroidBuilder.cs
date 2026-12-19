@@ -230,6 +230,7 @@ public static class AndroidBuilder
         var assetOwner = new Dictionary<string, string>(StringComparer.Ordinal);
 
         int unresolved = 0;
+        var resolvedRows = new List<KeyValuePair<string, string>>();
         foreach (var row in mAssets)
         {
             int bi, di;
@@ -238,24 +239,57 @@ public static class AndroidBuilder
             string logical = dirs[di] + "/" + row[0];
             string ap = ResolveAssetPath(logical, actualByLower);
             if (ap == null) { unresolved++; continue; }
+            resolvedRows.Add(new KeyValuePair<string, string>(ap, mBundles[bi]));
+        }
+
+        // Unity 不允许场景与普通资产放进同一个 AssetBundle，因此先标出含场景的包。
+        var bundleHasScene = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var kv in resolvedRows)
+        {
+            if (IsEditorOnlyAsset(kv.Key)) continue;
+            if (IsSceneAsset(kv.Key)) bundleHasScene.Add(kv.Value);
+        }
+
+        int editorSkipped = 0;
+        int mixedDeferred = 0;
+        var deferredMixed = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var kv in resolvedRows)
+        {
+            string ap = kv.Key;
+            string bundle = kv.Value;
+            if (IsEditorOnlyAsset(ap)) { editorSkipped++; continue; }
             if (assetOwner.ContainsKey(ap)) continue;
-            string bundle = mBundles[bi];
+            if (!IsSceneAsset(ap) && bundleHasScene.Contains(bundle))
+            {
+                // 旧 Manifest 把部分普通资产挂在场景包里；改交给 .meta 的 assetBundleName 决定归属。
+                mixedDeferred++;
+                deferredMixed.Add(ap);
+                continue;
+            }
             if (!bundleAssets.ContainsKey(bundle)) bundleAssets[bundle] = new HashSet<string>();
             bundleAssets[bundle].Add(ap);
             assetOwner[ap] = bundle;
         }
 
         int metaAdded = 0;
+        int metaConflictSkipped = 0;
         foreach (string ap in actualByLower.Values)
         {
             if (ap.StartsWith("Assets/StreamingAssets/")) continue;
             if (assetOwner.ContainsKey(ap)) continue;
+            if (IsEditorOnlyAsset(ap)) continue;
             string label = AssetDatabase.GetImplicitAssetBundleName(ap);
             if (string.IsNullOrEmpty(label)) continue;
+            if (!IsSceneAsset(ap) && bundleHasScene.Contains(label)) { metaConflictSkipped++; continue; }
             if (!bundleAssets.ContainsKey(label)) bundleAssets[label] = new HashSet<string>();
             bundleAssets[label].Add(ap);
             assetOwner[ap] = label;
             metaAdded++;
+        }
+        int droppedMixed = 0;
+        foreach (string ap in deferredMixed)
+        {
+            if (!assetOwner.ContainsKey(ap)) droppedMixed++;
         }
 
         string stubDir = "Assets/PortBundleStub";
@@ -285,7 +319,8 @@ public static class AndroidBuilder
         if (Directory.Exists(outDir)) Directory.Delete(outDir, true);
         Directory.CreateDirectory(outDir);
         UnityEngine.Debug.Log("[Port] 开始重建 Android AssetBundle：bundles=" + builds.Length + " assets=" + builds.Sum(b => b.assetNames.Length)
-            + "（Manifest 未解析=" + unresolved + "，meta 补充资产=" + metaAdded + "，空包占位=" + emptyBundles.Count + "）");
+            + "（Manifest 未解析=" + unresolved + "，meta 补充资产=" + metaAdded + "，空包占位=" + emptyBundles.Count
+            + "，跳过编辑器资产=" + editorSkipped + "，场景包冲突转出=" + mixedDeferred + "，转出未归属=" + droppedMixed + "，meta 冲突跳过=" + metaConflictSkipped + "）");
         var sw = System.Diagnostics.Stopwatch.StartNew();
         AssetBundleManifest abm = BuildPipeline.BuildAssetBundles(outDir, builds, BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.Android);
         if (abm == null) throw new Exception("BuildPipeline.BuildAssetBundles 返回 null");
@@ -317,6 +352,18 @@ public static class AndroidBuilder
 
         if (AssetDatabase.IsValidFolder(stubDir)) AssetDatabase.DeleteAsset(stubDir);
         AssetDatabase.Refresh();
+    }
+
+    private static bool IsSceneAsset(string ap)
+    {
+        return ap.EndsWith(".unity", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsEditorOnlyAsset(string ap)
+    {
+        string n = Path.GetFileName(ap);
+        return string.Equals(n, "LightingData.asset", StringComparison.OrdinalIgnoreCase)
+            || n.EndsWith(".lighting", StringComparison.OrdinalIgnoreCase);
     }
 
     private static string ResolveAssetPath(string logical, Dictionary<string, string> actualByLower)
