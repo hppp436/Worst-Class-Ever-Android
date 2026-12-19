@@ -32,7 +32,7 @@ jobs:
         uses: jlumbroso/free-disk-space@main
         with:
           tool-cache: true
-          android: false          # 不用 runner 的 Android SDK，但删了也没关系；保守起见留着
+          android: true           # runner 自带 Android SDK/NDK 约 9GB，Unity 用镜像内的 SDK，必须删掉腾空间
           dotnet: true
           haskell: true
           large-packages: true
