@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using UnityEditor;
@@ -84,6 +85,17 @@ public static class AndroidBuilder
             return;
         }
 
+        try
+        {
+            RebuildAndroidBundles();
+        }
+        catch (Exception e)
+        {
+            UnityEngine.Debug.LogError("[Port] 重建 Android 资源包失败: " + e);
+            if (Application.isBatchMode) EditorApplication.Exit(1);
+            return;
+        }
+
         EnsureScenes();
 
         if (!Directory.Exists(OutputDir)) Directory.CreateDirectory(OutputDir);
@@ -141,4 +153,187 @@ public static class AndroidBuilder
         Debug.LogWarning("[Port] 未找到 " + EntryScene + "，已退回到 Assets/Scenes 全部场景（" + scenes.Length + " 个）");
     }
 }
+
+    /// <summary>
+    /// 原工程 StreamingAssets 里的 *.unity3d 是 Windows 目标平台构建的（Bundle 内部 target_platform=StandaloneWindows64），
+    /// Android 无法加载，且 Android 的 StreamingAssets 位于 APK 内无法直接 AssetBundle.LoadFromFile。
+    /// 这里在打包前按 Android 目标重新生成全部资源包（资产归属以 Assets/Manifest.asset 为准，未列出的按 .meta 的 assetBundleName 补齐，
+    /// 缺失资源的空包用占位资产生成空包，避免运行时依赖链加载失败）。
+    /// 运行时由 PortBundleBootstrap 首次启动从 APK 解压到 persistentDataPath 后加载。
+    /// </summary>
+    private static void RebuildAndroidBundles()
+    {
+        string manifestPath = "Assets/Manifest.asset";
+        if (!File.Exists(manifestPath)) throw new Exception("找不到 " + manifestPath);
+
+        var dirs = new List<string>();
+        var mAssets = new List<string[]>();
+        var mBundles = new List<string>();
+        int section = 0;
+        string curName = null; int curBundle = -1; int curDir = -1;
+        foreach (string raw in File.ReadAllLines(manifestPath))
+        {
+            string t = raw.TrimEnd();
+            string trim = t.Trim();
+            if (trim == "dirs:" || trim == "assets:" || trim == "bundles:")
+            {
+                if (curName != null)
+                {
+                    mAssets.Add(new[] { curName, curBundle.ToString(), curDir.ToString() });
+                    curName = null; curBundle = -1; curDir = -1;
+                }
+                section = trim == "dirs:" ? 1 : (trim == "assets:" ? 2 : 3);
+                continue;
+            }
+            if (section == 1)
+            {
+                if (t.StartsWith("  - "))
+                {
+                    string d = t.Substring(4).Trim().Trim('"', '\'');
+                    dirs.Add(d);
+                }
+            }
+            else if (section == 2)
+            {
+                if (t.StartsWith("  - name: "))
+                {
+                    if (curName != null)
+                    {
+                        mAssets.Add(new[] { curName, curBundle.ToString(), curDir.ToString() });
+                        curBundle = -1; curDir = -1;
+                    }
+                    curName = t.Substring(10);
+                }
+                else if (t.StartsWith("    bundle: ")) int.TryParse(t.Substring(12).Trim(), out curBundle);
+                else if (t.StartsWith("    dir: ")) int.TryParse(t.Substring(9).Trim(), out curDir);
+            }
+            else if (section == 3)
+            {
+                if (t.StartsWith("  - name: ")) mBundles.Add(t.Substring(10).Trim());
+            }
+        }
+        if (curName != null)
+        {
+            mAssets.Add(new[] { curName, curBundle.ToString(), curDir.ToString() });
+        }
+        UnityEngine.Debug.Log("[Port] 读取 Manifest：dirs=" + dirs.Count + " assets=" + mAssets.Count + " bundles=" + mBundles.Count);
+
+        var actualByLower = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (string ap in AssetDatabase.GetAllAssetPaths())
+        {
+            if (!ap.StartsWith("Assets/")) continue;
+            if (AssetDatabase.IsValidFolder(ap)) continue;
+            actualByLower[ap.Replace('\\', '/').ToLowerInvariant()] = ap.Replace('\\', '/');
+        }
+
+        var bundleAssets = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+        foreach (string b in mBundles) if (!bundleAssets.ContainsKey(b)) bundleAssets[b] = new HashSet<string>();
+        var assetOwner = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        int unresolved = 0;
+        foreach (var row in mAssets)
+        {
+            int bi, di;
+            if (!int.TryParse(row[1], out bi) || !int.TryParse(row[2], out di)) continue;
+            if (bi < 0 || bi >= mBundles.Count || di < 0 || di >= dirs.Count) continue;
+            string logical = dirs[di] + "/" + row[0];
+            string ap = ResolveAssetPath(logical, actualByLower);
+            if (ap == null) { unresolved++; continue; }
+            if (assetOwner.ContainsKey(ap)) continue;
+            string bundle = mBundles[bi];
+            if (!bundleAssets.ContainsKey(bundle)) bundleAssets[bundle] = new HashSet<string>();
+            bundleAssets[bundle].Add(ap);
+            assetOwner[ap] = bundle;
+        }
+
+        int metaAdded = 0;
+        foreach (string ap in actualByLower.Values)
+        {
+            if (ap.StartsWith("Assets/StreamingAssets/")) continue;
+            if (assetOwner.ContainsKey(ap)) continue;
+            string label = AssetDatabase.GetImplicitAssetBundleName(ap);
+            if (string.IsNullOrEmpty(label)) continue;
+            if (!bundleAssets.ContainsKey(label)) bundleAssets[label] = new HashSet<string>();
+            bundleAssets[label].Add(ap);
+            assetOwner[ap] = label;
+            metaAdded++;
+        }
+
+        string stubDir = "Assets/PortBundleStub";
+        if (AssetDatabase.IsValidFolder(stubDir)) AssetDatabase.DeleteAsset(stubDir);
+        var emptyBundles = bundleAssets.Where(kv => kv.Value.Count == 0).Select(kv => kv.Key).OrderBy(x => x, StringComparer.Ordinal).ToList();
+        if (emptyBundles.Count > 0)
+        {
+            Directory.CreateDirectory(stubDir);
+            for (int i = 0; i < emptyBundles.Count; i++)
+            {
+                string p = stubDir + "/stub_" + i.ToString("D3") + ".txt";
+                File.WriteAllText(p, "stub for " + emptyBundles[i]);
+                AssetDatabase.ImportAsset(p, ImportAssetOptions.ForceSynchronousImport);
+                bundleAssets[emptyBundles[i]].Add(p);
+            }
+            AssetDatabase.Refresh();
+        }
+
+        var builds = bundleAssets.OrderBy(kv => kv.Key, StringComparer.Ordinal)
+            .Select(kv => new AssetBundleBuild
+            {
+                assetBundleName = kv.Key,
+                assetNames = kv.Value.OrderBy(x => x, StringComparer.Ordinal).ToArray()
+            }).ToArray();
+
+        string outDir = Path.Combine(OutputDir, "AndroidBundles");
+        if (Directory.Exists(outDir)) Directory.Delete(outDir, true);
+        Directory.CreateDirectory(outDir);
+        UnityEngine.Debug.Log("[Port] 开始重建 Android AssetBundle：bundles=" + builds.Length + " assets=" + builds.Sum(b => b.assetNames.Length)
+            + "（Manifest 未解析=" + unresolved + "，meta 补充资产=" + metaAdded + "，空包占位=" + emptyBundles.Count + "）");
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        AssetBundleManifest abm = BuildPipeline.BuildAssetBundles(outDir, builds, BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.Android);
+        if (abm == null) throw new Exception("BuildPipeline.BuildAssetBundles 返回 null");
+        UnityEngine.Debug.Log("[Port] Android AssetBundle 构建完成，用时 " + sw.Elapsed.TotalSeconds.ToString("F1") + "s");
+
+        string sa = "Assets/StreamingAssets";
+        Directory.CreateDirectory(sa);
+        foreach (string f in Directory.GetFiles(sa))
+        {
+            string n = Path.GetFileName(f);
+            if (n.EndsWith(".unity3d", StringComparison.OrdinalIgnoreCase) || n.EndsWith(".unity3d.manifest", StringComparison.OrdinalIgnoreCase)
+                || n == "Windows" || n == "Windows.manifest")
+            {
+                File.Delete(f);
+            }
+        }
+        var wanted = new HashSet<string>(bundleAssets.Keys, StringComparer.Ordinal);
+        int copied = 0; long bytes = 0;
+        foreach (string f in Directory.GetFiles(outDir))
+        {
+            string n = Path.GetFileName(f);
+            if (!wanted.Contains(n)) continue;
+            string dst = Path.Combine(sa, n);
+            File.Copy(f, dst, true);
+            copied++;
+            bytes += new FileInfo(dst).Length;
+        }
+        UnityEngine.Debug.Log("[Port] Android AssetBundle 已替换到 StreamingAssets：文件=" + copied + "，总大小=" + (bytes / 1048576.0).ToString("F1") + " MB");
+
+        if (AssetDatabase.IsValidFolder(stubDir)) AssetDatabase.DeleteAsset(stubDir);
+        AssetDatabase.Refresh();
+    }
+
+    private static string ResolveAssetPath(string logical, Dictionary<string, string> actualByLower)
+    {
+        string k = logical.Replace('\\', '/').ToLowerInvariant();
+        string ap;
+        if (actualByLower.TryGetValue(k, out ap)) return ap;
+        int slash = k.LastIndexOf('/');
+        int dot = k.LastIndexOf('.');
+        string stem = dot > slash ? k.Substring(0, dot) : k;
+        string[] exts = { ".asset", ".prefab", ".mat", ".png", ".mesh", ".shader" };
+        foreach (string ext in exts)
+        {
+            if (actualByLower.TryGetValue(stem + ext, out ap)) return ap;
+        }
+        return null;
+    }
+
 #endif

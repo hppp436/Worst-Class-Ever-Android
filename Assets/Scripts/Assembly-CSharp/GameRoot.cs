@@ -426,6 +426,14 @@ public class GameRoot : MonoBehaviour
 			UIRoot = base.transform.Find("UIRoot");
 			SoundRoot = base.transform.Find("SoundRoot");
 			Assemblies = AppDomain.CurrentDomain.GetAssemblies();
+			if (Application.platform == RuntimePlatform.Android)
+			{
+				while (!PortBundleBootstrap.IsReady)
+				{
+					await UniTask.NextFrame();
+				}
+				libx.Assets.basePath = PortBundleBootstrap.RootDir + "/";
+			}
 			MonoSingletonT<AssetsMgr>.Init();
 			while (!AssetsMgr.IsComplete)
 			{

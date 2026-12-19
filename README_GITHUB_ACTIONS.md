@@ -74,3 +74,29 @@ IL2CPP 代码生成曾因两个第三方 DLL 的元数据报错，已用 Mono.Ce
    正常重写方法（如 `get_excludeFromPolling`、`get_elementCapacity`、`get_deviceCount`）全部保留，转发目标即它们，逻辑等价。
    第二轮补充：属性型显式覆盖（方法名形如 `Type.get_xxx`/`Type.set_xxx`，原匹配规则漏掉）
    再清理 41 处（Core 32 + Windows 9，如 `XxHIDGAPSLXBJpGPNNTJsFiEEkJl`、`ComponentControl` 相关）。
+
+## Android 资源包（StreamingAssets/*.unity3d）修复
+
+首次 Android APK 装到手机后黑屏（Mono/IL2CPP 均黑屏，右上角 FPS 仍显示），根因两层：
+
+1. **资源包是 Windows 目标平台构建的**：StreamingAssets 下全部 `*.unity3d` 的序列化头 `target_platform=19`（StandaloneWindows64），
+   Android(13) 上无法加载；Unity 拒绝跨平台加载 AssetBundle。
+2. **Android 上 StreamingAssets 位于 APK 内**（`jar:file:///...!/assets`），
+   `libx` 的 `BundleRequest.Load()` 用 `AssetBundle.LoadFromFile("jar:file://...")` 读不到 APK 内的包；
+   而 `AssetsMgr.IsComplete` 永远为 false，`GameRoot.Init` 卡在等待资源初始化 → 黑屏。
+
+修复：
+
+- `Assets/Editor/AndroidBuilder.cs`：`BuildApk` 在 `BuildPlayer` 前调用 `RebuildAndroidBundles()`：
+  读取 `Assets/Manifest.asset`（dirs/assets/bundles 映射，兼容 Linux 大小写差异与 `.png→.asset`、`.mesh→.asset`、`.prefab` 的导出命名差异），
+  再用 `.meta` 的 `assetBundleName` 补齐 Manifest 未列出的资产；Manifest 中完全找不到资产的空包（如灯光贴图/SpriteAtlas 原文件缺失）
+  用临时占位资产生成空包，避免运行时依赖链加载失败；用 `BuildPipeline.BuildAssetBundles(..., BuildTarget.Android)` 重建全部 600+ 个包，
+  替换到 `Assets/StreamingAssets` 后再打 APK（只在构建机工作区改动，不提交仓库）。
+- `Assets/Plugins/XAsset.Runtime.dll`（Cecil 最小修补 3 处）：`BundleAssetRequest.Load` / `BundleAssetRequestAsync.Update` / `LoadImmediate`
+  中 `Path.GetFileName(name)` → `Path.GetFileNameWithoutExtension(name)`，按资产内部名（m_Name）加载，
+  避开导出工程资产扩展名变化（`.png`→`.asset` 等）导致的 `LoadAsset("xxx.png")` 找不到的问题；逻辑等价。
+- `Assets/Scripts/PortTouch/PortBundleBootstrap.cs`：Android 首次启动把 APK 内 604 个 `*.unity3d` 流式解压到
+  `persistentDataPath/PortBundles/v120-android-1/`（4 并发 `UnityWebRequest` + `DownloadHandlerFile`，带首次解压进度黑底提示，完成写 `.ready` 标记）；
+  其他平台直接跳过。
+- `Assets/Scripts/Assembly-CSharp/GameRoot.cs`：`Init()` 里 `AssetsMgr.Init()` 之前等待 `PortBundleBootstrap.IsReady`，
+  并把 `libx.Assets.basePath` 指向解压目录。
