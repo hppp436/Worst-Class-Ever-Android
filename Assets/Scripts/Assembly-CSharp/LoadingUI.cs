@@ -51,4 +51,19 @@ public class LoadingUI : MonoBehaviour
 			mLoadProgress.SetValue(Mathf.Max(mLoadProgress.value, Mathf.Clamp01(progress)));
 		}
 	}
+
+	private void OnGUI()
+	{
+		float num = ((mLoadProgress != null) ? mLoadProgress.value : 0f);
+		string text = "Loading " + (num * 100f).ToString("F0") + "%  " + SceneManager.DebugStage;
+		if (!string.IsNullOrEmpty(SceneManager.LastError))
+		{
+			text = text + "\nERROR: " + SceneManager.LastError;
+		}
+		GUIStyle gUIStyle = new GUIStyle(GUI.skin.label);
+		gUIStyle.fontSize = Mathf.Max(20, Screen.height / 32);
+		gUIStyle.wordWrap = true;
+		gUIStyle.normal.textColor = ((SceneManager.LastError != null && SceneManager.LastError.Length > 0) ? Color.red : Color.yellow);
+		GUI.Label(new Rect(16f, 16f, Screen.width - 32f, Screen.height * 0.3f), text, gUIStyle);
+	}
 }

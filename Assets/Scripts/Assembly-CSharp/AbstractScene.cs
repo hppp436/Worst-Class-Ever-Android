@@ -26,6 +26,16 @@ public abstract class AbstractScene
 	public Vignette vignette;
 
 	public ESceneKind SceneKind { get; set; }
+	public string DebugStage
+	{
+		get
+		{
+			string job = ((mJob != null) ? mJob.GetType().Name : "-");
+			string fail = ((mJob != null && mJob.Failure != null) ? (" FAIL:" + mJob.Failure.GetType().Name + ":" + mJob.Failure.Message) : "");
+			return job + " " + (mTotalProgress * 100f).ToString("F0") + "%" + fail;
+		}
+	}
+
 
 	public SceneData SceneData { get; private set; }
 

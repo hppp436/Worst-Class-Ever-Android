@@ -20,6 +20,10 @@ public class SceneManager : MonoSingletonT<SceneManager>
 
 	private AbstractScene mExpressionLoadingScene;
 
+	public static string LastError = "";
+
+	public static string DebugStage = "";
+
 	public CameraCtr CameraCtr;
 
 	internal int SceneChangeVersion => mChangeSceneToken;
@@ -112,6 +116,7 @@ public class SceneManager : MonoSingletonT<SceneManager>
 		if (CurrentScene != null)
 		{
 			CurrentScene.Update();
+			DebugStage = CurrentScene.DebugStage;
 		}
 	}
 
@@ -144,7 +149,8 @@ public class SceneManager : MonoSingletonT<SceneManager>
 			}
 			if (token == mChangeSceneToken)
 			{
-				ChangeSceneImmediate(sceneID);
+				LastError = "";
+			ChangeSceneImmediate(sceneID);
 				if (useFader)
 				{
 					await UIScreenFader.Instance.FadeOutAsync();
@@ -205,6 +211,7 @@ public class SceneManager : MonoSingletonT<SceneManager>
 
 	public void HandleSceneLoadFailure(int sceneID, string jobName, Exception exception)
 	{
+		LastError = jobName + ": " + exception.GetType().Name + ": " + exception.Message;
 		if (!mIsSceneLoadFailed)
 		{
 			DebugUtil.LogE($"[SceneManager]场景加载失败，sceneID={sceneID}，Job={jobName}：{exception}");
