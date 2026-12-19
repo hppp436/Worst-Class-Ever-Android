@@ -13,6 +13,10 @@ public class GameRoot : MonoBehaviour
 {
 	public static GameRoot Inst;
 
+	public static string DebugInitStage = "启动";
+
+	public static string DebugInitError = "";
+
 	public string VersionID;
 
 	public int VersionIndex;
@@ -417,59 +421,148 @@ public class GameRoot : MonoBehaviour
 		UnRegiserEvent();
 	}
 
+	private static void SetInitStage(string stage)
+	{
+		DebugInitStage = stage;
+	}
+
+	private static void SetInitError(string name, Exception ex)
+	{
+		DebugInitError = name + ": " + ex.GetType().Name + ": " + ex.Message;
+		Debug.LogWarning("[Port] 初始化步骤失败（继续）: " + DebugInitError + "\n" + ex.StackTrace);
+	}
+
+	private static void TryStep(string name, Action action)
+	{
+		SetInitStage(name);
+		try
+		{
+			action();
+		}
+		catch (Exception ex)
+		{
+			SetInitError(name, ex);
+		}
+	}
+
 	private async UniTask Init()
 	{
-		if (!mInitStarted && !InitComplete)
+		if (mInitStarted || InitComplete)
 		{
-			mInitStarted = true;
-			ObjPoolRoot = base.transform.Find("ObjPoolRoot");
-			UIRoot = base.transform.Find("UIRoot");
-			SoundRoot = base.transform.Find("SoundRoot");
-			Assemblies = AppDomain.CurrentDomain.GetAssemblies();
-			if (Application.platform == RuntimePlatform.Android)
-			{
-				while (!PortBundleBootstrap.IsReady)
-				{
-					await UniTask.NextFrame();
-				}
-				libx.Assets.basePath = PortBundleBootstrap.RootDir + "/";
-			}
-			MonoSingletonT<AssetsMgr>.Init();
-			while (!AssetsMgr.IsComplete)
-			{
-				await UniTask.DelayFrame(1);
-			}
-			await ModRuntime.PrepareAsync();
-			SingletonT<ConfigManager>.Init();
-			LoadingUI.SafeSetActive(active: true);
-			await UniTask.Delay(TimeSpan.FromSeconds(0.5));
-			try
-			{
-				MonoSingletonT<SceneManager>.Init();
-				MonoSingletonT<NetManager>.Init();
-				MonoSingletonT<RoomManager>.Init();
-				MonoSingletonT<UpdateManager>.Init();
-				MonoSingletonT<AudioManager>.Init();
-				SingletonT<MsgCenter>.Init();
-				MonoSingletonT<InputManager>.Init();
-				SingletonT<LocalizationMgr>.Init();
-				SingletonT<RoomRuleDataManager>.Init();
-				SingletonT<RoomRuleDataManager>.Instance.InitData(ConfigManager.RoomRuleConfig);
-			}
-			catch (Exception ex)
-			{
-				DebugUtil.LogE(ex.ToString());
-				return;
-			}
-			await UniTask.Delay(TimeSpan.FromSeconds(0.5));
-			if (DebugUtil.IsLogEnabled)
-			{
-				DebugUtil.LogI($"GameMode:{GameMode}");
-			}
-			await ModRuntime.InitializeAsync();
-			MonoSingletonT<SceneManager>.Instance.ChangeScene(1001);
-			InitComplete = true;
+			return;
 		}
+		mInitStarted = true;
+		SetInitStage("准备路径");
+		ObjPoolRoot = base.transform.Find("ObjPoolRoot");
+		UIRoot = base.transform.Find("UIRoot");
+		SoundRoot = base.transform.Find("SoundRoot");
+		Assemblies = AppDomain.CurrentDomain.GetAssemblies();
+		if (Application.platform == RuntimePlatform.Android)
+		{
+			SetInitStage("等待资源包解压");
+			while (!PortBundleBootstrap.IsReady)
+			{
+				await UniTask.NextFrame();
+			}
+			libx.Assets.basePath = PortBundleBootstrap.RootDir + "/";
+		}
+		SetInitStage("加载资源清单");
+		try
+		{
+			MonoSingletonT<AssetsMgr>.Init();
+		}
+		catch (Exception ex)
+		{
+			SetInitError("AssetsMgr.Init", ex);
+		}
+		while (!AssetsMgr.IsComplete)
+		{
+			await UniTask.DelayFrame(1);
+		}
+		SetInitStage("模组准备");
+		try
+		{
+			await ModRuntime.PrepareAsync();
+		}
+		catch (Exception ex)
+		{
+			SetInitError("ModRuntime.PrepareAsync", ex);
+		}
+		SetInitStage("配置加载");
+		try
+		{
+			SingletonT<ConfigManager>.Init();
+		}
+		catch (Exception ex)
+		{
+			SetInitError("ConfigManager.Init", ex);
+		}
+		LoadingUI.SafeSetActive(active: true);
+		await UniTask.Delay(TimeSpan.FromSeconds(0.5));
+		TryStep("初始化 SceneManager", delegate
+		{
+			MonoSingletonT<SceneManager>.Init();
+		});
+		TryStep("初始化 NetManager", delegate
+		{
+			MonoSingletonT<NetManager>.Init();
+		});
+		TryStep("初始化 RoomManager", delegate
+		{
+			MonoSingletonT<RoomManager>.Init();
+		});
+		TryStep("初始化 UpdateManager", delegate
+		{
+			MonoSingletonT<UpdateManager>.Init();
+		});
+		TryStep("初始化 AudioManager", delegate
+		{
+			MonoSingletonT<AudioManager>.Init();
+		});
+		TryStep("初始化 MsgCenter", delegate
+		{
+			SingletonT<MsgCenter>.Init();
+		});
+		TryStep("初始化 InputManager", delegate
+		{
+			MonoSingletonT<InputManager>.Init();
+		});
+		TryStep("初始化 LocalizationMgr", delegate
+		{
+			SingletonT<LocalizationMgr>.Init();
+		});
+		TryStep("初始化 RoomRuleDataManager", delegate
+		{
+			SingletonT<RoomRuleDataManager>.Init();
+		});
+		TryStep("初始化 RoomRuleData", delegate
+		{
+			SingletonT<RoomRuleDataManager>.Instance.InitData(ConfigManager.RoomRuleConfig);
+		});
+		await UniTask.Delay(TimeSpan.FromSeconds(0.5));
+		if (DebugUtil.IsLogEnabled)
+		{
+			DebugUtil.LogI($"GameMode:{GameMode}");
+		}
+		SetInitStage("模组初始化");
+		try
+		{
+			await ModRuntime.InitializeAsync();
+		}
+		catch (Exception ex)
+		{
+			SetInitError("ModRuntime.InitializeAsync", ex);
+		}
+		SetInitStage("进入登录场景");
+		try
+		{
+			MonoSingletonT<SceneManager>.Instance.ChangeScene(1001);
+		}
+		catch (Exception ex)
+		{
+			SetInitError("ChangeScene(1001)", ex);
+		}
+		InitComplete = true;
 	}
 
 	private async UniTask WarmUpSVC()

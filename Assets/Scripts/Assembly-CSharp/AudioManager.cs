@@ -74,6 +74,8 @@ public class AudioManager : MonoSingletonT<AudioManager>
 	[Header("音量控制")]
 	public float _mainVolum = 1f;
 
+	private bool mUnavailable;
+
 	[Header("音频总线配置")]
 	[SerializeField]
 	private AudioBus sfxBus = new AudioBus("SFX");
@@ -95,13 +97,29 @@ public class AudioManager : MonoSingletonT<AudioManager>
 	protected override void OnInit()
 	{
 		base.OnInit();
-		Initialize();
+		try
+		{
+			Initialize();
+		}
+		catch (Exception ex)
+		{
+			mUnavailable = true;
+			mAllTrackers.Clear();
+			mCacheAudioInstance.Clear();
+			UnityEngine.Debug.LogWarning("[Port] 音频初始化失败，已禁用音频输出: " + ex.GetType().Name + ": " + ex.Message);
+		}
 		RegisterAction();
 	}
 
 	protected override void OnSingletonDestroy()
 	{
 		base.OnSingletonDestroy();
+		if (mUnavailable)
+		{
+			mAllTrackers.Clear();
+			mCacheAudioInstance.Clear();
+			return;
+		}
 		UnregisterAction();
 		StopAndRelease(ref currentBGMInstance, FMOD.Studio.STOP_MODE.IMMEDIATE);
 		StopAndRelease(ref currentAmbientInstance, FMOD.Studio.STOP_MODE.IMMEDIATE);
@@ -132,7 +150,7 @@ public class AudioManager : MonoSingletonT<AudioManager>
 
 	private void Update()
 	{
-		if (mAllTrackers.Count == 0)
+		if (mUnavailable || mAllTrackers.Count == 0)
 		{
 			return;
 		}
@@ -233,6 +251,10 @@ public class AudioManager : MonoSingletonT<AudioManager>
 
 	public void OnSettingChanged(ESettingType settingType, string data)
 	{
+		if (mUnavailable)
+		{
+			return;
+		}
 		if (float.TryParse(data, out var result))
 		{
 			switch (settingType)
@@ -325,6 +347,10 @@ public class AudioManager : MonoSingletonT<AudioManager>
 
 	public EventInstance? PlayGlobal(AudioEvents eventName, PlaySoundRequest request, bool isCache = true)
 	{
+		if (mUnavailable)
+		{
+			return null;
+		}
 		Unit unitByUID = MonoSingletonT<UnitManager>.Instance.GetUnitByUID(request.UserUID);
 		GameObject lifetimeTarget = ((unitByUID?.model != null) ? unitByUID.model.gameObject : null);
 		return PlayAtPosition(eventName, Vector3.zero, request, isCache, null, playLocal: true, repeatWhenStopped: true, lifetimeTarget);
@@ -332,6 +358,10 @@ public class AudioManager : MonoSingletonT<AudioManager>
 
 	public EventInstance? PlayRepeatingAtPosition(AudioEvents eventName, Vector3 position, PlaySoundRequest request, bool isCache = true)
 	{
+		if (mUnavailable)
+		{
+			return null;
+		}
 		Unit unitByUID = MonoSingletonT<UnitManager>.Instance.GetUnitByUID(request.UserUID);
 		GameObject lifetimeTarget = ((unitByUID?.model != null) ? unitByUID.model.gameObject : null);
 		return PlayAtPosition(eventName, position, request, isCache, null, playLocal: true, repeatWhenStopped: true, lifetimeTarget);
@@ -487,16 +517,28 @@ public class AudioManager : MonoSingletonT<AudioManager>
 
 	public void ActivateMenuSnapshot()
 	{
+		if (mUnavailable)
+		{
+			return;
+		}
 		menuSnapshotInstance.start();
 	}
 
 	public void DeactivateMenuSnapshot()
 	{
+		if (mUnavailable)
+		{
+			return;
+		}
 		menuSnapshotInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
 	}
 
 	public RESULT SetGlobalParameter(string parameterName, float value)
 	{
+		if (mUnavailable)
+		{
+			return RESULT.OK;
+		}
 		return RuntimeManager.StudioSystem.setParameterByName(parameterName, value);
 	}
 
@@ -616,6 +658,10 @@ public class AudioManager : MonoSingletonT<AudioManager>
 
 	public void StopAudio(AudioEvents eventName, ulong userUid = 0uL, bool isSync = false)
 	{
+		if (mUnavailable)
+		{
+			return;
+		}
 		if (mCacheAudioInstance.TryGetValue((eventName, userUid), out var value))
 		{
 			if (value.isValid())
@@ -667,6 +713,10 @@ public class AudioManager : MonoSingletonT<AudioManager>
 	public bool TryCreateEventInstance(AudioEvents eventPath, out EventInstance eventInstance)
 	{
 		eventInstance = default;
+		if (mUnavailable)
+		{
+			return false;
+		}
 		if (!AudioEventsMap.TryGetResource(eventPath, out var resource))
 		{
 			UnityEngine.Debug.LogWarning($"[AudioManager] 未知音频事件 ID: {(uint)eventPath}");
