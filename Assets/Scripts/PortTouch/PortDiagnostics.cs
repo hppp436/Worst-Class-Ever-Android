@@ -90,10 +90,10 @@ public class PortDiagnostics : MonoBehaviour
           .Append(" HUD[").Append(TouchHud.DebugInfo).Append("]")
           .Append(" FPS=").Append((1f / Mathf.Max(0.0001f, Time.unscaledDeltaTime)).ToString("F0"));
 
-        Scene sc = SceneManager.GetActiveScene();
+        UnityEngine.SceneManagement.Scene sc = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
 
         sb.Append("\nScene=").Append(sc.name).Append(" roots=").Append(sc.rootCount)
-          .Append(" loaded=").Append(SceneManager.sceneCount)
+          .Append(" loaded=").Append(UnityEngine.SceneManagement.SceneManager.sceneCount)
           .Append(" Init=").Append(GameRoot.DebugInitStage);
         if (!string.IsNullOrEmpty(GameRoot.DebugInitError)) sb.Append(" InitErr=").Append(GameRoot.DebugInitError);
         if (!string.IsNullOrEmpty(SceneManager.DebugStage)) sb.Append(" Stage=").Append(SceneManager.DebugStage);
