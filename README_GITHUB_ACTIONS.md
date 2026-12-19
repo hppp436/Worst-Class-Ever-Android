@@ -72,3 +72,5 @@ IL2CPP 代码生成曾因两个第三方 DLL 的元数据报错，已用 Mono.Ce
    删除所有“带点号方法名、显式覆盖基类虚方法、且 IL 只是 `callvirt 同名正常重写方法` 转发”的重复方法及对应属性条目，
    否则 IL2CPP 建 vtable 时报 “base method ... implemented both by A::X and A::Base.X”。
    正常重写方法（如 `get_excludeFromPolling`、`get_elementCapacity`、`get_deviceCount`）全部保留，转发目标即它们，逻辑等价。
+   第二轮补充：属性型显式覆盖（方法名形如 `Type.get_xxx`/`Type.set_xxx`，原匹配规则漏掉）
+   再清理 41 处（Core 32 + Windows 9，如 `XxHIDGAPSLXBJpGPNNTJsFiEEkJl`、`ComponentControl` 相关）。
