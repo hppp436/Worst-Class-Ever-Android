@@ -152,7 +152,6 @@ public static class AndroidBuilder
         EditorBuildSettings.scenes = scenes;
         Debug.LogWarning("[Port] 未找到 " + EntryScene + "，已退回到 Assets/Scenes 全部场景（" + scenes.Length + " 个）");
     }
-}
 
     /// <summary>
     /// 原工程 StreamingAssets 里的 *.unity3d 是 Windows 目标平台构建的（Bundle 内部 target_platform=StandaloneWindows64），
@@ -335,5 +334,6 @@ public static class AndroidBuilder
         }
         return null;
     }
+}
 
 #endif
