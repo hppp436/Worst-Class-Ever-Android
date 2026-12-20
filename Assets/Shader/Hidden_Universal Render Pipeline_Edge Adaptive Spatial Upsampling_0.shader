@@ -1,43 +1,59 @@
-Shader "Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling" {
-	Properties {
-	}
-	//DummyShaderTextExporter
-	SubShader{
-		Tags { "RenderType" = "Opaque" }
-		LOD 200
+Shader "Hidden/Universal Render Pipeline/Edge Adaptive Spatial Upsampling"
+{
+    HLSLINCLUDE
+        #include "Assets/ShaderPackages/Core/ShaderLibrary/Common.hlsl"
+        #include "Assets/ShaderPackages/Core/ShaderLibrary/Filtering.hlsl"
+        #include "Assets/ShaderPackages/Universal/ShaderLibrary/Core.hlsl"
+        #include "Assets/ShaderPackages/Universal/Shaders/PostProcessing/Common.hlsl"
 
-		Pass
-		{
-			HLSLPROGRAM
-			#pragma vertex vert
-			#pragma fragment frag
+        float4 _SourceSize;
 
-			float4x4 unity_ObjectToWorld;
-			float4x4 unity_MatrixVP;
+        #define FSR_INPUT_TEXTURE _BlitTexture
+        #define FSR_INPUT_SAMPLER sampler_LinearClamp
 
-			struct Vertex_Stage_Input
-			{
-				float4 pos : POSITION;
-			};
+        #include "Assets/ShaderPackages/Core/Runtime/PostProcessing/Shaders/FSRCommon.hlsl"
 
-			struct Vertex_Stage_Output
-			{
-				float4 pos : SV_POSITION;
-			};
+        half4 FragEASU(Varyings input) : SV_Target
+        {
+            UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
 
-			Vertex_Stage_Output vert(Vertex_Stage_Input input)
-			{
-				Vertex_Stage_Output output;
-				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
-				return output;
-			}
+            float2 uv = UnityStereoTransformScreenSpaceTex(input.texcoord);
+            uint2 integerUv = uv * _ScreenParams.xy;
 
-			float4 frag(Vertex_Stage_Output input) : SV_TARGET
-			{
-				return float4(1.0, 1.0, 1.0, 1.0); // RGBA
-			}
+            half3 color = ApplyEASU(integerUv);
 
-			ENDHLSL
-		}
-	}
+            // Convert to linearly encoded color before we pass our output over to RCAS
+#if UNITY_COLORSPACE_GAMMA
+            color = GetSRGBToLinear(color);
+#else
+            color = Gamma20ToLinear(color);
+#endif
+
+            return half4(color, 1.0);
+        }
+
+    ENDHLSL
+
+    /// Shader that performs the EASU (upscaling) component of the two part FidelityFX Super Resolution technique
+    /// The second part of the technique (RCAS) is handled in the FinalPost shader
+    /// Note: This shader requires shader target 4.5 because it relies on texture gather instructions
+    SubShader
+    {
+        Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline"}
+        LOD 100
+        ZTest Always ZWrite Off Cull Off
+
+        Pass
+        {
+            Name "EASU"
+
+            HLSLPROGRAM
+                #pragma vertex Vert
+                #pragma fragment FragEASU
+                #pragma target 4.5
+            ENDHLSL
+        }
+    }
+
+    Fallback Off
 }
