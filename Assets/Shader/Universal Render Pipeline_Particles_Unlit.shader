@@ -85,6 +85,7 @@ Shader "Universal Render Pipeline/Particles/Unlit"
             AlphaToMask[_AlphaToMask]
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON DEBUG_DISPLAY _SCREEN_SPACE_OCCLUSION
             #pragma target 2.0
 
             // -------------------------------------
@@ -143,6 +144,7 @@ Shader "Universal Render Pipeline/Particles/Unlit"
             Cull[_Cull]
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON
             #pragma target 2.0
 
             // -------------------------------------
@@ -183,6 +185,7 @@ Shader "Universal Render Pipeline/Particles/Unlit"
             Cull[_Cull]
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON _GBUFFER_NORMALS_OCT
             #pragma exclude_renderers gles3 glcore
             #pragma target 4.5
 
@@ -231,6 +234,7 @@ Shader "Universal Render Pipeline/Particles/Unlit"
             Cull Off
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON
             #define PARTICLES_EDITOR_META_PASS
             #pragma target 2.0
 
@@ -276,6 +280,7 @@ Shader "Universal Render Pipeline/Particles/Unlit"
             Cull Off
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON
             #define PARTICLES_EDITOR_META_PASS
             #pragma target 2.0
 

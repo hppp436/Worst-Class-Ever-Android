@@ -107,6 +107,7 @@ Shader "Universal Render Pipeline/Lit"
             AlphaToMask[_AlphaToMask]
 
             HLSLPROGRAM
+                #pragma skip_variants _DBUFFER_MRT1 INSTANCING_ON LOD_FADE_CROSSFADE DEBUG_DISPLAY _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_LOW _REFLECTION_PROBE_BLENDING _SHADOWS_SOFT_HIGH _DBUFFER_MRT2 _REFLECTION_PROBE_BOX_PROJECTION EVALUATE_SH_VERTEX _MAIN_LIGHT_SHADOWS EVALUATE_SH_MIXED _SCREEN_SPACE_OCCLUSION _FORWARD_PLUS _MAIN_LIGHT_SHADOWS_SCREEN _LIGHT_COOKIES _DBUFFER_MRT3 _ADDITIONAL_LIGHTS_VERTEX
             #pragma target 2.0
 
             // -------------------------------------
@@ -187,6 +188,7 @@ Shader "Universal Render Pipeline/Lit"
             Cull[_Cull]
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON LOD_FADE_CROSSFADE
             #pragma target 2.0
 
             // -------------------------------------
@@ -238,6 +240,7 @@ Shader "Universal Render Pipeline/Lit"
             Cull[_Cull]
 
             HLSLPROGRAM
+                #pragma skip_variants _DBUFFER_MRT1 INSTANCING_ON LOD_FADE_CROSSFADE _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_LOW _REFLECTION_PROBE_BLENDING _SHADOWS_SOFT_HIGH _DBUFFER_MRT2 _REFLECTION_PROBE_BOX_PROJECTION _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_SCREEN _GBUFFER_NORMALS_OCT _RENDER_PASS_ENABLED _DBUFFER_MRT3
             #pragma target 4.5
 
             // Deferred Rendering Path does not support the OpenGL-based graphics API:
@@ -316,6 +319,7 @@ Shader "Universal Render Pipeline/Lit"
             Cull[_Cull]
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON LOD_FADE_CROSSFADE
             #pragma target 2.0
 
             // -------------------------------------
@@ -359,6 +363,7 @@ Shader "Universal Render Pipeline/Lit"
             Cull[_Cull]
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON LOD_FADE_CROSSFADE
             #pragma target 2.0
 
             // -------------------------------------

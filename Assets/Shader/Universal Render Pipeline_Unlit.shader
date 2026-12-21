@@ -54,6 +54,7 @@ Shader "Universal Render Pipeline/Unlit"
             AlphaToMask[_AlphaToMask]
 
             HLSLPROGRAM
+                #pragma skip_variants _DBUFFER_MRT1 INSTANCING_ON LOD_FADE_CROSSFADE DEBUG_DISPLAY _DBUFFER_MRT2 _SCREEN_SPACE_OCCLUSION _DBUFFER_MRT3
             #pragma target 2.0
 
             // -------------------------------------
@@ -99,6 +100,7 @@ Shader "Universal Render Pipeline/Unlit"
             }
 
             HLSLPROGRAM
+                #pragma skip_variants _DBUFFER_MRT1 INSTANCING_ON LOD_FADE_CROSSFADE _DBUFFER_MRT2 _SCREEN_SPACE_OCCLUSION _GBUFFER_NORMALS_OCT _DBUFFER_MRT3
             #pragma target 4.5
 
             // Deferred Rendering Path does not support the OpenGL-based graphics API:
@@ -149,6 +151,7 @@ Shader "Universal Render Pipeline/Unlit"
             ColorMask R
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON LOD_FADE_CROSSFADE
             #pragma target 2.0
 
             // -------------------------------------
@@ -189,6 +192,7 @@ Shader "Universal Render Pipeline/Unlit"
             ZWrite On
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON LOD_FADE_CROSSFADE _GBUFFER_NORMALS_OCT
             #pragma target 2.0
 
             // -------------------------------------

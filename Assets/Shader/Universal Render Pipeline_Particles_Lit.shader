@@ -107,6 +107,7 @@ Shader "Universal Render Pipeline/Particles/Lit"
             AlphaToMask[_AlphaToMask]
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON DEBUG_DISPLAY _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_LOW _REFLECTION_PROBE_BLENDING _SHADOWS_SOFT_HIGH _REFLECTION_PROBE_BOX_PROJECTION EVALUATE_SH_VERTEX _MAIN_LIGHT_SHADOWS EVALUATE_SH_MIXED _SCREEN_SPACE_OCCLUSION _FORWARD_PLUS _MAIN_LIGHT_SHADOWS_SCREEN _LIGHT_COOKIES _ADDITIONAL_LIGHTS_VERTEX
             #pragma target 2.0
 
             // -------------------------------------
@@ -180,6 +181,7 @@ Shader "Universal Render Pipeline/Particles/Lit"
             Cull[_Cull]
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_LOW _REFLECTION_PROBE_BLENDING _SHADOWS_SOFT_HIGH _REFLECTION_PROBE_BOX_PROJECTION _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_SCREEN _GBUFFER_NORMALS_OCT _RENDER_PASS_ENABLED
             #pragma target 4.5
 
             // Deferred Rendering Path does not support the OpenGL-based graphics API:
@@ -250,6 +252,7 @@ Shader "Universal Render Pipeline/Particles/Lit"
             Cull[_Cull]
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON
             #pragma target 2.0
 
             // -------------------------------------
@@ -290,6 +293,7 @@ Shader "Universal Render Pipeline/Particles/Lit"
             Cull[_Cull]
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON
             #pragma target 2.0
 
             // -------------------------------------
@@ -334,6 +338,7 @@ Shader "Universal Render Pipeline/Particles/Lit"
             Cull Off
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON
             #define PARTICLES_EDITOR_META_PASS
             #pragma target 2.0
 
@@ -379,6 +384,7 @@ Shader "Universal Render Pipeline/Particles/Lit"
             Cull Off
 
             HLSLPROGRAM
+                #pragma skip_variants INSTANCING_ON
             #define PARTICLES_EDITOR_META_PASS
             #pragma target 2.0
 
