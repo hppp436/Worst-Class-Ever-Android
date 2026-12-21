@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: SWB_05_Sage_MAT
-  m_Shader: {fileID: 4800000, guid: 32086ec3d91fb3943a5bed2e3638d7c6, type: 3}
+  m_Shader: {fileID: 4800000, guid: cd0202678b6e5d548bb8a3956882a32c, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

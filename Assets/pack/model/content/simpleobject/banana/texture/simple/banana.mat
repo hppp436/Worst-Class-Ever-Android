@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: banana
-  m_Shader: {fileID: 4800000, guid: 4340ea6d3fcd1e14aa93b92ff2c07930, type: 3}
+  m_Shader: {fileID: 4800000, guid: cd0202678b6e5d548bb8a3956882a32c, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:

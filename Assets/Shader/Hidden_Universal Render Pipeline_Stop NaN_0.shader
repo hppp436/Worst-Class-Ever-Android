@@ -1,43 +1,30 @@
-Shader "Hidden/Universal Render Pipeline/Stop NaN"
-{
-    HLSLINCLUDE
-        #pragma exclude_renderers gles
-        #pragma exclude_renderers gles
-        #pragma target 3.5
-
-        #include "Assets/ShaderPackages/Universal/ShaderLibrary/Core.hlsl"
-        #include "Assets/ShaderPackages/Core/Runtime/Utilities/Blit.hlsl"
-
-        #define NAN_COLOR half3(0.0, 0.0, 0.0)
-
-        half4 FragStopNaN(Varyings input) : SV_Target
-        {
-            UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
-            float2 uv = UnityStereoTransformScreenSpaceTex(input.texcoord);
-            half3 color = SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_PointClamp, uv).xyz;
-
-            if (AnyIsNaN(color) || AnyIsInf(color))
-                color = NAN_COLOR;
-
-            return half4(color, 1.0);
-        }
-
-    ENDHLSL
-
-    SubShader
-    {
-        Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline"}
-        LOD 100
-        ZTest Always ZWrite Off Cull Off
-
-        Pass
-        {
-            Name "Stop NaN"
-
-            HLSLPROGRAM
-                #pragma vertex Vert
-                #pragma fragment FragStopNaN
-            ENDHLSL
-        }
-    }
+Shader "Hidden/PortUnused/550d1f818d60bf746b5ba630b69f38eb" {
+	Properties {
+	}
+	SubShader{
+		Tags { "RenderType" = "Opaque" }
+		LOD 200
+		Pass
+		{
+			HLSLPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+			float4x4 unity_ObjectToWorld;
+			float4x4 unity_MatrixVP;
+			struct Vertex_Stage_Input { float4 pos : POSITION; };
+			struct Vertex_Stage_Output { float4 pos : SV_POSITION; };
+			Vertex_Stage_Output vert(Vertex_Stage_Input input)
+			{
+				Vertex_Stage_Output output;
+				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
+				return output;
+			}
+			float4 frag(Vertex_Stage_Output input) : SV_TARGET
+			{
+				return float4(1.0, 1.0, 1.0, 1.0);
+			}
+			ENDHLSL
+		}
+	}
+	Fallback Off
 }

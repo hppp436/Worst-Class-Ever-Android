@@ -1,46 +1,30 @@
-Shader "Hidden/Universal Render Pipeline/Sampling"
-{
-    SubShader
-    {
-        Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline"}
-        LOD 100
-
-        // 0 - Downsample - Box filtering
-        Pass
-        {
-            Name "BoxDownsample"
-            ZTest Always
-            ZWrite Off
-            Cull Off
-
-            HLSLPROGRAM
-            #pragma vertex Vert
-            #pragma fragment FragBoxDownsample
-
-            #include "Assets/ShaderPackages/Universal/ShaderLibrary/Core.hlsl"
-            #include "Assets/ShaderPackages/Core/Runtime/Utilities/Blit.hlsl"
-
-            SAMPLER(sampler_BlitTexture);
-            float4 _BlitTexture_TexelSize;
-
-            float _SampleOffset;
-
-            half4 FragBoxDownsample(Varyings input) : SV_Target
-            {
-                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
-
-                float2 uv = UnityStereoTransformScreenSpaceTex(input.texcoord);
-                float4 d = _BlitTexture_TexelSize.xyxy * float4(-_SampleOffset, -_SampleOffset, _SampleOffset, _SampleOffset);
-
-                half4 s;
-                s =  SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_BlitTexture, uv + d.xy);
-                s += SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_BlitTexture, uv + d.zy);
-                s += SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_BlitTexture, uv + d.xw);
-                s += SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_BlitTexture, uv + d.zw);
-
-                return s * 0.25h;
-            }
-            ENDHLSL
-        }
-    }
+Shader "Hidden/PortUnused/88cbde3df4946b949b52d92e32ad2156" {
+	Properties {
+	}
+	SubShader{
+		Tags { "RenderType" = "Opaque" }
+		LOD 200
+		Pass
+		{
+			HLSLPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+			float4x4 unity_ObjectToWorld;
+			float4x4 unity_MatrixVP;
+			struct Vertex_Stage_Input { float4 pos : POSITION; };
+			struct Vertex_Stage_Output { float4 pos : SV_POSITION; };
+			Vertex_Stage_Output vert(Vertex_Stage_Input input)
+			{
+				Vertex_Stage_Output output;
+				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
+				return output;
+			}
+			float4 frag(Vertex_Stage_Output input) : SV_TARGET
+			{
+				return float4(1.0, 1.0, 1.0, 1.0);
+			}
+			ENDHLSL
+		}
+	}
+	Fallback Off
 }

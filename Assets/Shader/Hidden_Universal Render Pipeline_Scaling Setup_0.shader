@@ -1,81 +1,30 @@
-Shader "Hidden/Universal Render Pipeline/Scaling Setup"
-{
-    HLSLINCLUDE
-        #pragma multi_compile_local_fragment _FXAA _GAMMA_20 _FXAA_AND_GAMMA_20
-        #pragma multi_compile_local_fragment _ HDR_INPUT
-
-        #if defined(_FXAA_AND_GAMMA_20)
-        #define _FXAA 1
-        #define _GAMMA_20 1
-        #endif
-
-        #include "Assets/ShaderPackages/Core/ShaderLibrary/Common.hlsl"
-        #include "Assets/ShaderPackages/Core/ShaderLibrary/Color.hlsl"
-        #include "Assets/ShaderPackages/Universal/ShaderLibrary/Core.hlsl"
-        #include "Assets/ShaderPackages/Universal/Shaders/PostProcessing/Common.hlsl"
-
-        float4 _SourceSize;
-        float4 _HDROutputLuminanceParams;
-        #define PaperWhite _HDROutputLuminanceParams.z
-        #define OneOverPaperWhite _HDROutputLuminanceParams.w
-
-        half4 FragScalingSetup(Varyings input) : SV_Target
-        {
-            UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
-
-            float2 uv = UnityStereoTransformScreenSpaceTex(input.texcoord);
-            float2 positionNDC = uv;
-            int2   positionSS = uv * _SourceSize.xy;
-
-            half3 color = SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_PointClamp, uv).xyz;
-
-#if _FXAA
-            color = ApplyFXAA(color, positionNDC, positionSS, _SourceSize, _BlitTexture, PaperWhite, OneOverPaperWhite);
-#endif
-
-#if _GAMMA_20 && !UNITY_COLORSPACE_GAMMA
-            #ifdef HDR_INPUT
-            // In HDR output mode, the colors are expressed in nits, which can go up to 10k nits.
-            // We divide by the display max nits to get a max value closer to 1.0 but it could still be > 1.0.
-            // Finally, use FastTonemap() to squash everything < 1.0.
-            color = FastTonemap(color * OneOverPaperWhite);
-            #endif
-            // EASU expects perceptually encoded color data so either encode to gamma 2.0 here if the input
-            // data is linear, or let it pass through unchanged if it's already gamma encoded.
-            color = LinearToGamma20(color);
-#endif
-
-            return half4(color, 1.0);
-        }
-
-    ENDHLSL
-
-    ///
-    /// Scaling Setup Shader
-    ///
-    /// This shader is used to perform any operations that need to place before image scaling occurs.
-    /// It is not expected to be executed unless image scaling is active.
-    ///
-    /// Supported Operations:
-    ///
-    /// FXAA
-    /// The FXAA shader does not support mismatched input and output dimensions so it must be run before any image
-    /// scaling takes place.
-    ///
-    SubShader
-    {
-        Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline"}
-        LOD 100
-        ZTest Always ZWrite Off Cull Off
-
-        Pass
-        {
-            Name "ScalingSetup"
-
-            HLSLPROGRAM
-                #pragma vertex Vert
-                #pragma fragment FragScalingSetup
-            ENDHLSL
-        }
-    }
+Shader "Hidden/PortUnused/0b98c1a9daa68c540947f505f9a39cec" {
+	Properties {
+	}
+	SubShader{
+		Tags { "RenderType" = "Opaque" }
+		LOD 200
+		Pass
+		{
+			HLSLPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+			float4x4 unity_ObjectToWorld;
+			float4x4 unity_MatrixVP;
+			struct Vertex_Stage_Input { float4 pos : POSITION; };
+			struct Vertex_Stage_Output { float4 pos : SV_POSITION; };
+			Vertex_Stage_Output vert(Vertex_Stage_Input input)
+			{
+				Vertex_Stage_Output output;
+				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
+				return output;
+			}
+			float4 frag(Vertex_Stage_Output input) : SV_TARGET
+			{
+				return float4(1.0, 1.0, 1.0, 1.0);
+			}
+			ENDHLSL
+		}
+	}
+	Fallback Off
 }

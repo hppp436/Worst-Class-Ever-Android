@@ -1,48 +1,30 @@
-Shader "Hidden/Universal Render Pipeline/XR/XRMirrorView"
-{
-    SubShader
-    {
-        Tags
-        {
-            "RenderPipeline" = "UniversalPipeline"
-        }
-
-        HLSLINCLUDE
-            #pragma exclude_renderers gles
-        ENDHLSL
-
-        // 0: TEXTURE2D
-        Pass
-        {
-            ZWrite Off ZTest Always Blend Off Cull Off
-
-            HLSLPROGRAM
-                #pragma vertex VertQuad
-                #pragma fragment FragBilinear
-                #pragma multi_compile_local_fragment _ HDR_COLORSPACE_CONVERSION_AND_ENCODING
-
-                #define SRC_TEXTURE2D_X_ARRAY 0
-                #include_with_pragmas "Assets/ShaderPackages/Core/ShaderLibrary/FoveatedRenderingKeywords.hlsl"
-                #include "Assets/ShaderPackages/Universal/Shaders/XR/XRMirrorView.hlsl"
-            ENDHLSL
-        }
-
-        // 1: TEXTURE2D_ARRAY
-        Pass
-        {
-            ZWrite Off ZTest Always Blend Off Cull Off
-
-            HLSLPROGRAM
-                #pragma vertex VertQuad
-                #pragma fragment FragBilinear
-                #pragma multi_compile_local_fragment _ HDR_COLORSPACE_CONVERSION_AND_ENCODING
-
-                #define SRC_TEXTURE2D_X_ARRAY 1
-                #include_with_pragmas "Assets/ShaderPackages/Core/ShaderLibrary/FoveatedRenderingKeywords.hlsl"
-                #include "Assets/ShaderPackages/Universal/Shaders/XR/XRMirrorView.hlsl"
-            ENDHLSL
-        }
-    }
-
-    Fallback Off
+Shader "Hidden/PortUnused/9fe775528b5863a469b7c7f6d19bb8f0" {
+	Properties {
+	}
+	SubShader{
+		Tags { "RenderType" = "Opaque" }
+		LOD 200
+		Pass
+		{
+			HLSLPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+			float4x4 unity_ObjectToWorld;
+			float4x4 unity_MatrixVP;
+			struct Vertex_Stage_Input { float4 pos : POSITION; };
+			struct Vertex_Stage_Output { float4 pos : SV_POSITION; };
+			Vertex_Stage_Output vert(Vertex_Stage_Input input)
+			{
+				Vertex_Stage_Output output;
+				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
+				return output;
+			}
+			float4 frag(Vertex_Stage_Output input) : SV_TARGET
+			{
+				return float4(1.0, 1.0, 1.0, 1.0);
+			}
+			ENDHLSL
+		}
+	}
+	Fallback Off
 }

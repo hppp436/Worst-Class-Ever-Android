@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: CleaningSunsetSky
-  m_Shader: {fileID: 4800000, guid: 4d4450fad9a76bd4a970811ac52188d5, type: 3}
+  m_Shader: {fileID: 4800000, guid: 272bdea7f6ed6bf45b151cf5334338ef, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

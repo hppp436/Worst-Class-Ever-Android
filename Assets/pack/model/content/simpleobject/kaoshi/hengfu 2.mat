@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: hengfu 2
-  m_Shader: {fileID: 4800000, guid: e7ecb9c48184c9847a8ae5f9043e474e, type: 3}
+  m_Shader: {fileID: 4800000, guid: cd0202678b6e5d548bb8a3956882a32c, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:

@@ -375,13 +375,11 @@ public static class AndroidBuilder
 
     private static void EnsureAlwaysIncludedShaders()
     {
+        // 只保留轻量内置着色器。不要把 URP/Lit 等重着色器放进 Always Included：
+        // Always Included 会强制编译该着色器在目标平台上的全部变体（数万个），
+        // 在资源包阶段会直接把构建拖到超时。URP 着色器由材质引用随包编译即可。
         string[] names =
         {
-            "Universal Render Pipeline/Lit",
-            "Universal Render Pipeline/Unlit",
-            "Universal Render Pipeline/Simple Lit",
-            "Universal Render Pipeline/Particles/Lit",
-            "Universal Render Pipeline/Particles/Unlit",
             "Sprites/Default",
             "Unlit/Texture",
             "Unlit/Color",

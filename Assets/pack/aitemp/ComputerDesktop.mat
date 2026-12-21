@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: ComputerDesktop
-  m_Shader: {fileID: 4800000, guid: 38cdc27ffd6540a4db6ef55b000242de, type: 3}
+  m_Shader: {fileID: 4800000, guid: 854d4cd979abe15499f3c844d18a683e, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

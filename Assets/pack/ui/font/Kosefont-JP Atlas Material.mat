@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Kosefont-JP Atlas Material
-  m_Shader: {fileID: 4800000, guid: b8ba2d2ecab5827459a0bbc533eb8f2b, type: 3}
+  m_Shader: {fileID: 4800000, guid: c6e5b39cfc2dda446836f8e486992139, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

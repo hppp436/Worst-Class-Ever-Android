@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: GradientRemap_Graph
-  m_Shader: {fileID: 4800000, guid: 8f452dd67061a32478773f7b4a00ac6b, type: 3}
+  m_Shader: {fileID: 4800000, guid: c856e94e363f7bb47be17fc8fe4a1a35, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

@@ -1,43 +1,30 @@
-Shader "Hidden/Universal/CoreBlitColorAndDepth"
-{
-    HLSLINCLUDE
-
-        #pragma target 2.0
-        #pragma editor_sync_compilation
-        #pragma multi_compile _ DISABLE_TEXTURE2D_X_ARRAY
-        #pragma multi_compile _ BLIT_SINGLE_SLICE
-        // Core.hlsl for XR dependencies
-        #include "Assets/ShaderPackages/Universal/ShaderLibrary/Core.hlsl"
-        #include "Assets/ShaderPackages/Core/Runtime/Utilities/BlitColorAndDepth.hlsl"
-    ENDHLSL
-
-    SubShader
-    {
-        Tags{ "RenderPipeline" = "UniversalPipeline" }
-
-        // 0: Color Only
-        Pass
-        {
-            ZWrite Off ZTest Always Blend Off Cull Off
-
-            HLSLPROGRAM
-                #pragma vertex Vert
-                #pragma fragment FragColorOnly
-            ENDHLSL
-        }
-
-        // 1:  Color Only and Depth
-        Pass
-        {
-            ZWrite On ZTest Always Blend Off Cull Off
-
-            HLSLPROGRAM
-                #pragma vertex Vert
-                #pragma fragment FragColorAndDepth
-            ENDHLSL
-        }
-
-    }
-
-    Fallback Off
+Shader "Hidden/PortUnused/b041b061fb05f214f8b15b106ddf7831" {
+	Properties {
+	}
+	SubShader{
+		Tags { "RenderType" = "Opaque" }
+		LOD 200
+		Pass
+		{
+			HLSLPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+			float4x4 unity_ObjectToWorld;
+			float4x4 unity_MatrixVP;
+			struct Vertex_Stage_Input { float4 pos : POSITION; };
+			struct Vertex_Stage_Output { float4 pos : SV_POSITION; };
+			Vertex_Stage_Output vert(Vertex_Stage_Input input)
+			{
+				Vertex_Stage_Output output;
+				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
+				return output;
+			}
+			float4 frag(Vertex_Stage_Output input) : SV_TARGET
+			{
+				return float4(1.0, 1.0, 1.0, 1.0);
+			}
+			ENDHLSL
+		}
+	}
+	Fallback Off
 }

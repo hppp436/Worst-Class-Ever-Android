@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: New Universal Render Pipeline Asset_Renderer
   m_EditorClassIdentifier:
   debugShaders:
-    debugReplacementPS: {fileID: 4800000, guid: a1080bc98a74ab945998f8b0289fe2f8, type: 3}
-    hdrDebugViewPS: {fileID: 4800000, guid: 805b7cb573847f04186879dca365f096, type: 3}
+    debugReplacementPS: {fileID: 4800000, guid: bddcd812f8d7180408d91aff6442488e, type: 3}
+    hdrDebugViewPS: {fileID: 4800000, guid: 3ce7f9406f52eae4cb20ed82d591bbc7, type: 3}
   m_RendererFeatures:
   - {fileID: 11400000, guid: b14eef0f244b98c4bb57b63dd48e74ef, type: 2}
   - {fileID: 11400000, guid: caa69bd35f1d7214b8b828e404a8ff8e, type: 2}
@@ -26,23 +26,23 @@ MonoBehaviour:
   postProcessData: {fileID: 11400000, guid: 8949220e8bda5c24390ff9203981d8d7, type: 2}
   xrSystemData: {fileID: 11400000, guid: 0c4fcecdeb5ea7244935a499c234c91f, type: 2}
   shaders:
-    blitPS: {fileID: 4800000, guid: 2ee7eb99a5b1e7b4185065184e644cb5, type: 3}
-    copyDepthPS: {fileID: 4800000, guid: 74800c7438167a841a36ba2e5083e510, type: 3}
+    blitPS: {fileID: 4800000, guid: fa9edc8ee2d55c147b4e09f22f917642, type: 3}
+    copyDepthPS: {fileID: 4800000, guid: 6598e48b669362d42b0f083199111fc1, type: 3}
     screenSpaceShadowPS: {fileID: 0}
-    samplingPS: {fileID: 4800000, guid: 88cbde3df4946b949b52d92e32ad2156, type: 3}
-    stencilDeferredPS: {fileID: 4800000, guid: af52a699ce785344cab89064698c2983, type: 3}
-    fallbackErrorPS: {fileID: 4800000, guid: b892e5f89f3e55e46a9c2dfe190c1386, type: 3}
-    fallbackLoadingPS: {fileID: 4800000, guid: 5c7b2da3a9067f34bbe3c68b01f31249, type: 3}
-    materialErrorPS: {fileID: 4800000, guid: 5319c80a2e2372f48b87b4b730c72fde, type: 3}
-    coreBlitPS: {fileID: 4800000, guid: d0adf255ecfcd0346a7543e3c7255244, type: 3}
-    coreBlitColorAndDepthPS: {fileID: 4800000, guid: b041b061fb05f214f8b15b106ddf7831, type: 3}
-    blitHDROverlay: {fileID: 4800000, guid: 12de0abd71cdeba4288a89b3d1e2aabf, type: 3}
-    cameraMotionVector: {fileID: 4800000, guid: 9dcbf3d3ec3c6b54db4ed0a673b09914, type: 3}
-    objectMotionVector: {fileID: 4800000, guid: fbf008d3b659ae441a55b9cdc09a5843, type: 3}
-    dataDrivenLensFlare: {fileID: 4800000, guid: 5e71aa8e52641564f9a3a0053852290a, type: 3}
-    terrainDetailLitPS: {fileID: 4800000, guid: ba92658fd0e4c3840850e3ab21748e7a, type: 3}
-    terrainDetailGrassPS: {fileID: 4800000, guid: 458a95f8800b6df44b811cb7154d89e4, type: 3}
-    terrainDetailGrassBillboardPS: {fileID: 4800000, guid: 5a7b7fe8d05513f4d8be546b88c8de18, type: 3}
+    samplingPS: {fileID: 4800000, guid: f85b96ca96c31d342a7c36b381b32daa, type: 3}
+    stencilDeferredPS: {fileID: 4800000, guid: 69c93407425366240b130ea4f054f5d1, type: 3}
+    fallbackErrorPS: {fileID: 4800000, guid: 90df9ceaa35fee844a3a39f6e71add6c, type: 3}
+    fallbackLoadingPS: {fileID: 4800000, guid: 32e90b40a34859a47a60d4f1a83f52eb, type: 3}
+    materialErrorPS: {fileID: 4800000, guid: 175be7f3bf378444ebe8a8fea3c5d4b7, type: 3}
+    coreBlitPS: {fileID: 4800000, guid: e4721488ed48fe447b318f0bf9072e88, type: 3}
+    coreBlitColorAndDepthPS: {fileID: 4800000, guid: ea536d0ee5bd0a048a56eb5a5fb184f9, type: 3}
+    blitHDROverlay: {fileID: 4800000, guid: fb2e9c1ffb4b79544a259149ef574f75, type: 3}
+    cameraMotionVector: {fileID: 4800000, guid: 74c37a94f8c855c4dbac275965629dc7, type: 3}
+    objectMotionVector: {fileID: 4800000, guid: eb862702ed750fb45878061ae4aaf378, type: 3}
+    dataDrivenLensFlare: {fileID: 4800000, guid: 5790b855b00636f48a55a8378b5931bf, type: 3}
+    terrainDetailLitPS: {fileID: 4800000, guid: d516e72ca2493b4418bff25e74970bd4, type: 3}
+    terrainDetailGrassPS: {fileID: 4800000, guid: 9ab69e23097438049aae613ffd8110e4, type: 3}
+    terrainDetailGrassBillboardPS: {fileID: 4800000, guid: 6d0d3c9ded3d4f443a30958791b4a725, type: 3}
   m_AssetVersion: 2
   m_OpaqueLayerMask:
     serializedVersion: 2

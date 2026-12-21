@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: MatSmoke
-  m_Shader: {fileID: 4800000, guid: 5eea8fe67131aaa48a5bb6bc118d1786, type: 3}
+  m_Shader: {fileID: 4800000, guid: f0dfb51518f496541bde6da79985644e, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

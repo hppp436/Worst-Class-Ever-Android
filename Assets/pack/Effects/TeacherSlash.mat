@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: TeacherSlash
-  m_Shader: {fileID: 4800000, guid: 3a89b5f9774a6754a88804cbab8d92af, type: 3}
+  m_Shader: {fileID: 4800000, guid: 800227230263ed64183e6e79d816f77f, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

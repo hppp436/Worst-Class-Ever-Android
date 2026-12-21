@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: SweatDrops
-  m_Shader: {fileID: 4800000, guid: 1233d885461f26b4a8d4492e6502e910, type: 3}
+  m_Shader: {fileID: 4800000, guid: ab4797e6b0e25a0408b9b7e6c220f101, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

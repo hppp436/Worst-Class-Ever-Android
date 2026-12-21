@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: OutlineFeature
   m_EditorClassIdentifier:
   m_Active: 1
-  shader: {fileID: 4800000, guid: e2950ee35f9596a43aba1a1b902edfa0, type: 3}
+  shader: {fileID: 4800000, guid: 1cf6116003d81b1418216207be2f2461, type: 3}
   settings:
     outlineColor: {r: 0.3962264, g: 2.4785109, b: 4, a: 1}
     outlineWidth: 0.002

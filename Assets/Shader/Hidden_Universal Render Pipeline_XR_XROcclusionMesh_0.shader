@@ -1,72 +1,30 @@
-Shader "Hidden/Universal Render Pipeline/XR/XROcclusionMesh"
-{
-    HLSLINCLUDE
-        #include "Assets/ShaderPackages/Universal/ShaderLibrary/Core.hlsl"
-
-        #pragma exclude_renderers d3d11_9x gles
-        #pragma multi_compile _ XR_OCCLUSION_MESH_COMBINED
-
-        // Not all platforms properly support SV_RenderTargetArrayIndex
-        #if defined(SHADER_API_D3D11) || defined(SHADER_API_VULKAN) || defined(SHADER_API_GLCORE) || defined(SHADER_API_GLES3) || defined(SHADER_API_PSSL)
-            #if defined (UNITY_STEREO_MULTIVIEW_ENABLED)
-                #define USE_XR_OCCLUSION_MESH_COMBINED_MULTIVIEW XR_OCCLUSION_MESH_COMBINED
-            #else
-                #define USE_XR_OCCLUSION_MESH_COMBINED_RT_ARRAY_INDEX XR_OCCLUSION_MESH_COMBINED
-            #endif
-        #endif
-
-        struct Attributes
-        {
-            float4 vertex : POSITION;
-        };
-
-        struct Varyings
-        {
-            float4 vertex : SV_POSITION;
-
-        #if USE_XR_OCCLUSION_MESH_COMBINED_RT_ARRAY_INDEX
-            uint rtArrayIndex : SV_RenderTargetArrayIndex;
-        #endif
-        };
-
-        Varyings Vert(Attributes input)
-        {
-            Varyings output;
-            output.vertex = float4(input.vertex.xy * float2(2.0f, -2.0f) + float2(-1.0f, 1.0f), UNITY_NEAR_CLIP_VALUE, 1.0f);
-
-        #if USE_XR_OCCLUSION_MESH_COMBINED_MULTIVIEW
-            if (unity_StereoEyeIndex != uint(input.vertex.z))
-            {
-                output.vertex = float4(0.0f, 0.0f, 0.0f, 0.0f);
-            }
-        #elif USE_XR_OCCLUSION_MESH_COMBINED_RT_ARRAY_INDEX
-            output.rtArrayIndex = input.vertex.z;
-        #endif
-
-            return output;
-        }
-
-        float4 Frag() : SV_Target
-        {
-            return (0.0f).xxxx;
-        }
-
-    ENDHLSL
-
-    SubShader
-    {
-        Tags{ "RenderPipeline" = "UniversalPipeline" }
-
-        Pass
-        {
-            ZWrite On ZTest Always Blend Off Cull Off
-            ColorMask 0
-
-            HLSLPROGRAM
-                #pragma vertex Vert
-                #pragma fragment Frag
-            ENDHLSL
-        }
-    }
-    Fallback Off
+Shader "Hidden/PortUnused/670f3180b6bf5e946b0eb9c8f9d13552" {
+	Properties {
+	}
+	SubShader{
+		Tags { "RenderType" = "Opaque" }
+		LOD 200
+		Pass
+		{
+			HLSLPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+			float4x4 unity_ObjectToWorld;
+			float4x4 unity_MatrixVP;
+			struct Vertex_Stage_Input { float4 pos : POSITION; };
+			struct Vertex_Stage_Output { float4 pos : SV_POSITION; };
+			Vertex_Stage_Output vert(Vertex_Stage_Input input)
+			{
+				Vertex_Stage_Output output;
+				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
+				return output;
+			}
+			float4 frag(Vertex_Stage_Output input) : SV_TARGET
+			{
+				return float4(1.0, 1.0, 1.0, 1.0);
+			}
+			ENDHLSL
+		}
+	}
+	Fallback Off
 }

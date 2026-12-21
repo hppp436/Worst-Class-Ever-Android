@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: ToiletWater
-  m_Shader: {fileID: 4800000, guid: b1f40c202c2f0c34a8b247463d77354d, type: 3}
+  m_Shader: {fileID: 4800000, guid: 611321f7204bff840976c7ff36903e4d, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

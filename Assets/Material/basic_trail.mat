@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: basic_trail
-  m_Shader: {fileID: 4800000, guid: 1c886b49847e12942ba968e74b3b6922, type: 3}
+  m_Shader: {fileID: 4800000, guid: 1b7431901b0bb9248bebb4446120ad53, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

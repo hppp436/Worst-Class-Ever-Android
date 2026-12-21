@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: ToiletDroplets
-  m_Shader: {fileID: 4800000, guid: 5c8464c1f9171dc48a3a1ae1f49711d1, type: 3}
+  m_Shader: {fileID: 4800000, guid: c0f57a6864c1ed14d9753f35d8102189, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:

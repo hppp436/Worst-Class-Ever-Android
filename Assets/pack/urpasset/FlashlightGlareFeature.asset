@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FlashlightGlareFeature
   m_EditorClassIdentifier:
   m_Active: 1
-  shader: {fileID: 4800000, guid: 7779b8f1d979005409020123b981eb72, type: 3}
+  shader: {fileID: 4800000, guid: 2b5ff6f6daf0b5a4e8a2d718936c3d2b, type: 3}
   intensity: 1
   veilStrength: 0.22
   haloStrength: 0.75

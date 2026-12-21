@@ -1,54 +1,30 @@
-Shader "Hidden/Universal Render Pipeline/Blit"
-{
-    SubShader
-    {
-        Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline"}
-        LOD 100
-
-        Pass
-        {
-            Name "Blit"
-            ZTest Always
-            ZWrite Off
-            Cull Off
-
-            HLSLPROGRAM
-            #pragma vertex Vert
-            #pragma fragment Fragment
-            #pragma multi_compile_fragment _ _LINEAR_TO_SRGB_CONVERSION
-            #pragma multi_compile_fragment _ DEBUG_DISPLAY
-
-            // Core.hlsl for XR dependencies
-            #include "Assets/ShaderPackages/Universal/ShaderLibrary/Core.hlsl"
-            #include "Assets/ShaderPackages/Core/Runtime/Utilities/Blit.hlsl"
-            #include "Assets/ShaderPackages/Universal/ShaderLibrary/Debug/DebuggingFullscreen.hlsl"
-            #include "Assets/ShaderPackages/Core/ShaderLibrary/Color.hlsl"
-
-            SAMPLER(sampler_BlitTexture);
-
-            half4 Fragment(Varyings input) : SV_Target
-            {
-                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
-                float2 uv = input.texcoord;
-
-                half4 col = SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_BlitTexture, uv);
-
-                #ifdef _LINEAR_TO_SRGB_CONVERSION
-                col = LinearToSRGB(col);
-                #endif
-
-                #if defined(DEBUG_DISPLAY)
-                half4 debugColor = 0;
-
-                if(CanDebugOverrideOutputColor(col, uv, debugColor))
-                {
-                    return debugColor;
-                }
-                #endif
-
-                return col;
-            }
-            ENDHLSL
-        }
-    }
+Shader "Hidden/PortUnused/2ee7eb99a5b1e7b4185065184e644cb5" {
+	Properties {
+	}
+	SubShader{
+		Tags { "RenderType" = "Opaque" }
+		LOD 200
+		Pass
+		{
+			HLSLPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+			float4x4 unity_ObjectToWorld;
+			float4x4 unity_MatrixVP;
+			struct Vertex_Stage_Input { float4 pos : POSITION; };
+			struct Vertex_Stage_Output { float4 pos : SV_POSITION; };
+			Vertex_Stage_Output vert(Vertex_Stage_Input input)
+			{
+				Vertex_Stage_Output output;
+				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
+				return output;
+			}
+			float4 frag(Vertex_Stage_Output input) : SV_TARGET
+			{
+				return float4(1.0, 1.0, 1.0, 1.0);
+			}
+			ENDHLSL
+		}
+	}
+	Fallback Off
 }

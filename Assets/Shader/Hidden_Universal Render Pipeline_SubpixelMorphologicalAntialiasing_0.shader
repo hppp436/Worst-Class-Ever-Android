@@ -1,73 +1,30 @@
-Shader "Hidden/Universal Render Pipeline/SubpixelMorphologicalAntialiasing"
-{
-    Properties
-    {
-        [HideInInspector] _StencilRef ("_StencilRef", Int) = 64
-        [HideInInspector] _StencilMask ("_StencilMask", Int) = 64
-    }
-
-    HLSLINCLUDE
-
-        #pragma multi_compile_local _SMAA_PRESET_LOW _SMAA_PRESET_MEDIUM _SMAA_PRESET_HIGH
-        #pragma exclude_renderers gles
-
-    ENDHLSL
-
-    SubShader
-    {
-        Cull Off ZWrite Off ZTest Always
-
-        // Edge detection
-        Pass
-        {
-            Stencil
-            {
-                WriteMask [_StencilMask]
-                Ref [_StencilRef]
-                Comp Always
-                Pass Replace
-            }
-
-            HLSLPROGRAM
-
-                #pragma vertex VertEdge
-                #pragma fragment FragEdge
-                #include "SubpixelMorphologicalAntialiasingBridge.hlsl"
-
-            ENDHLSL
-        }
-
-        // Blend Weights Calculation
-        Pass
-        {
-            Stencil
-            {
-                WriteMask [_StencilMask]
-                ReadMask [_StencilMask]
-                Ref [_StencilRef]
-                Comp Equal
-                Pass Replace
-            }
-
-            HLSLPROGRAM
-
-                #pragma vertex VertBlend
-                #pragma fragment FragBlend
-                #include "SubpixelMorphologicalAntialiasingBridge.hlsl"
-
-            ENDHLSL
-        }
-
-        // Neighborhood Blending
-        Pass
-        {
-            HLSLPROGRAM
-
-                #pragma vertex VertNeighbor
-                #pragma fragment FragNeighbor
-                #include "SubpixelMorphologicalAntialiasingBridge.hlsl"
-
-            ENDHLSL
-        }
-    }
+Shader "Hidden/PortUnused/fc9f13999a4d2e94ab8fe008b527e7e5" {
+	Properties {
+	}
+	SubShader{
+		Tags { "RenderType" = "Opaque" }
+		LOD 200
+		Pass
+		{
+			HLSLPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+			float4x4 unity_ObjectToWorld;
+			float4x4 unity_MatrixVP;
+			struct Vertex_Stage_Input { float4 pos : POSITION; };
+			struct Vertex_Stage_Output { float4 pos : SV_POSITION; };
+			Vertex_Stage_Output vert(Vertex_Stage_Input input)
+			{
+				Vertex_Stage_Output output;
+				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
+				return output;
+			}
+			float4 frag(Vertex_Stage_Output input) : SV_TARGET
+			{
+				return float4(1.0, 1.0, 1.0, 1.0);
+			}
+			ENDHLSL
+		}
+	}
+	Fallback Off
 }

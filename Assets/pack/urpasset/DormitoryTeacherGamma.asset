@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: DormitoryTeacherGamma
   m_EditorClassIdentifier:
   m_Active: 1
-  shader: {fileID: 4800000, guid: 1f1706461497ab54c8852fca438faf9e, type: 3}
+  shader: {fileID: 4800000, guid: 5d6fd4009b8632e438b558391a4fd738, type: 3}
   settings: {fileID: 11400000, guid: ee37edb1e9f0d5247bdc12afaea70c85, type: 2}

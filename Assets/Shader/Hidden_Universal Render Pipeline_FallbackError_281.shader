@@ -1,66 +1,30 @@
-Shader "Hidden/Universal Render Pipeline/FallbackError"
-{
-    SubShader
-    {
-        Tags
-        {
-            "RenderType" = "Opaque"
-            "RenderPipeline" = "UniversalPipeline"
-            "IgnoreProjector" = "True"
-        }
-
-        Pass
-        {
-            HLSLPROGRAM
-            #pragma target 2.0
-            #pragma editor_sync_compilation
-
-            // -------------------------------------
-            // Shader Stages
-            #pragma vertex vert
-            #pragma fragment frag
-
-            // -------------------------------------
-            // Unity defined keywords
-            #pragma multi_compile _ STEREO_INSTANCING_ON STEREO_MULTIVIEW_ON
-
-            //--------------------------------------
-            // GPU Instancing
-            #include_with_pragmas "Assets/ShaderPackages/Universal/ShaderLibrary/DOTS.hlsl"
-
-            // -------------------------------------
-            // Includes
-            #include "Assets/ShaderPackages/Core/ShaderLibrary/Common.hlsl"
-            #include "Assets/ShaderPackages/Universal/ShaderLibrary/Input.hlsl"
-
-            struct appdata_t
-            {
-                float4 vertex : POSITION;
-                UNITY_VERTEX_INPUT_INSTANCE_ID
-            };
-
-            struct v2f
-            {
-                float4 vertex : SV_POSITION;
-                UNITY_VERTEX_OUTPUT_STEREO
-            };
-
-            v2f vert (appdata_t v)
-            {
-                v2f o;
-                UNITY_SETUP_INSTANCE_ID(v);
-                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
-                o.vertex = TransformObjectToHClip(v.vertex.xyz);
-                return o;
-            }
-
-            float4 frag (v2f i) : SV_Target
-            {
-                return float4(1,0,1,1);
-            }
-            ENDHLSL
-        }
-    }
-
-    Fallback "Hidden/Core/FallbackError"
+Shader "Hidden/PortUnused/85bd6079f0f1521418b6cff7feb55ce0" {
+	Properties {
+	}
+	SubShader{
+		Tags { "RenderType" = "Opaque" }
+		LOD 200
+		Pass
+		{
+			HLSLPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+			float4x4 unity_ObjectToWorld;
+			float4x4 unity_MatrixVP;
+			struct Vertex_Stage_Input { float4 pos : POSITION; };
+			struct Vertex_Stage_Output { float4 pos : SV_POSITION; };
+			Vertex_Stage_Output vert(Vertex_Stage_Input input)
+			{
+				Vertex_Stage_Output output;
+				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
+				return output;
+			}
+			float4 frag(Vertex_Stage_Output input) : SV_TARGET
+			{
+				return float4(1.0, 1.0, 1.0, 1.0);
+			}
+			ENDHLSL
+		}
+	}
+	Fallback Off
 }

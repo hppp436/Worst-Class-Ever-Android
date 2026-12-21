@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: hotpot 1
-  m_Shader: {fileID: 4800000, guid: 4cc7d31b3a648e8479889892cf6dfa19, type: 3}
+  m_Shader: {fileID: 4800000, guid: 6a5b53f5692867b438f65967726de0de, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ThreatBlurFeature
   m_EditorClassIdentifier:
   m_Active: 1
-  shader: {fileID: 4800000, guid: 9d5bb419203748349aef547ccba086cb, type: 3}
+  shader: {fileID: 4800000, guid: 4f477f7d50e5ce1469c282a030e2b17b, type: 3}
   blurRadius: 6
   clearRadius: 0.087
   blurredRadius: 0.55

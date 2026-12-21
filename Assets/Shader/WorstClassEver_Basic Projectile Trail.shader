@@ -1,46 +1,30 @@
-Shader "WorstClassEver/Basic Projectile Trail" {
+Shader "Hidden/PortUnused/1c886b49847e12942ba968e74b3b6922" {
 	Properties {
-		_BaseColor ("Trail Color", Vector) = (1,1,1,1)
-		_Cutoff ("Alpha Clip Threshold", Range(0, 1)) = 0.001
-		_CameraOffset ("Camera Offset", Float) = 0.025
 	}
-	//DummyShaderTextExporter
 	SubShader{
 		Tags { "RenderType" = "Opaque" }
 		LOD 200
-
 		Pass
 		{
 			HLSLPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag
-
 			float4x4 unity_ObjectToWorld;
 			float4x4 unity_MatrixVP;
-
-			struct Vertex_Stage_Input
-			{
-				float4 pos : POSITION;
-			};
-
-			struct Vertex_Stage_Output
-			{
-				float4 pos : SV_POSITION;
-			};
-
+			struct Vertex_Stage_Input { float4 pos : POSITION; };
+			struct Vertex_Stage_Output { float4 pos : SV_POSITION; };
 			Vertex_Stage_Output vert(Vertex_Stage_Input input)
 			{
 				Vertex_Stage_Output output;
 				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
 				return output;
 			}
-
 			float4 frag(Vertex_Stage_Output input) : SV_TARGET
 			{
-				return float4(1.0, 1.0, 1.0, 1.0); // RGBA
+				return float4(1.0, 1.0, 1.0, 1.0);
 			}
-
 			ENDHLSL
 		}
 	}
+	Fallback Off
 }
