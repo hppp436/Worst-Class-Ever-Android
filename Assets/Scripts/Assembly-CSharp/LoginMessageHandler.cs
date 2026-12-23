@@ -56,7 +56,9 @@ public class LoginMessageHandler : INetMessageHandler
 		try
 		{
 			string uOSUID = instance.UOSUID;
-			if (!SteamManager.CallbackPumpActive || !SteamLobbyRoomClient.IsValidRoomPlayerId(uOSUID) || uOSUID != SteamUser.GetSteamID().m_SteamID.ToString(CultureInfo.InvariantCulture))
+			// ===== 移植补丁：移动端跳过 Steam 身份比对，使用本地占位 ID 放行 =====
+			bool mobile = Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer;
+			if (!mobile && (!SteamManager.CallbackPumpActive || !SteamLobbyRoomClient.IsValidRoomPlayerId(uOSUID) || uOSUID != SteamUser.GetSteamID().m_SteamID.ToString(CultureInfo.InvariantCulture)))
 			{
 				throw new InvalidOperationException("当前账号与 Relay 入房账号不一致。");
 			}
@@ -381,7 +383,16 @@ public class LoginMessageHandler : INetMessageHandler
 		state.VerificationCancellation = cancellation;
 		try
 		{
-			string text = await netManager.VerifyUOSRoomPlayerAsync(claimedSteamId, cancellation.Token);
+			// ===== 移植补丁：移动端跳过云端校验，直接放行 =====
+			string text;
+			if (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer)
+			{
+				text = claimedSteamId;
+			}
+			else
+			{
+				text = await netManager.VerifyUOSRoomPlayerAsync(claimedSteamId, cancellation.Token);
+			}
 			if (CanCompleteUOSVerification(netManager, connection, state, cancellation))
 			{
 				state.KickIdentity = "steam:" + text;
@@ -480,7 +491,7 @@ public class LoginMessageHandler : INetMessageHandler
 			{
 				eLoginErrorCode = ELoginErrorCode.VersionMismatch;
 			}
-			if (num && eLoginErrorCode == ELoginErrorCode.None && !SteamLobbyRoomClient.IsValidRoomPlayerId(request.ClaimedSteamId))
+			if (num && eLoginErrorCode == ELoginErrorCode.None && !SteamLobbyRoomClient.IsValidRoomPlayerId(request.ClaimedSteamId) && !(Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer))
 			{
 				eLoginErrorCode = ELoginErrorCode.AuthenticationFailed;
 			}
