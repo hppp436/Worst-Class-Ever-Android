@@ -543,11 +543,12 @@ public class NetManager : MonoSingletonT<NetManager>
 		try
 		{
 			cancellationToken.ThrowIfCancellationRequested();
-			if (!SteamManager.CallbackPumpActive)
+			bool mobile = Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer;
+			if (!mobile && !SteamManager.CallbackPumpActive)
 			{
 				return (null, SingletonT<LocalizationMgr>.Instance.GetText("RoomTips_CallbackPumpActive"));
 			}
-			ulong steamId = SteamUser.GetSteamID().m_SteamID;
+			ulong steamId = mobile ? PortLocalIdentity.LocalSteamId : SteamUser.GetSteamID().m_SteamID;
 			if (steamId == 0L)
 			{
 				return (null, string.Format(SingletonT<LocalizationMgr>.Instance.GetText("RoomTips_SteamIdError"), steamId));
@@ -715,7 +716,9 @@ public class NetManager : MonoSingletonT<NetManager>
 		ClearUOSRoomAdminSession();
 		try
 		{
-			ulong steamId = SteamLobbyRoomClient.GetCurrentSteamId();
+			ulong steamId = (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer)
+				? PortLocalIdentity.LocalSteamId
+				: SteamLobbyRoomClient.GetCurrentSteamId();
 			EndCheckTimeOut();
 			StartCheckTimeOut();
 			roomUuid = roomUuid.Trim();
@@ -791,7 +794,10 @@ public class NetManager : MonoSingletonT<NetManager>
 			UOSRoomCode = queryRoomResponse2.RoomCode?.Trim() ?? string.Empty;
 			UOSJoinCode = ((queryRoomResponse2.Visibility == LobbyRoomVisibility.Private) ? joinCode : string.Empty);
 			SetPrivateRoom(queryRoomResponse2.Visibility == LobbyRoomVisibility.Private);
-			SteamLobbyRoomClient.ValidateCurrentSteamId(steamId);
+			if (!(Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer))
+			{
+				SteamLobbyRoomClient.ValidateCurrentSteamId(steamId);
+			}
 			UOSUID = steamId.ToString(CultureInfo.InvariantCulture);
 			DebugUtil.LogI("Query Room succeed");
 			RelayTransportMirror obj = InitTransportPort() as RelayTransportMirror;
@@ -4978,7 +4984,9 @@ public class NetManager : MonoSingletonT<NetManager>
 			{
 				throw new InvalidOperationException(string.Format(SingletonT<LocalizationMgr>.Instance.GetText("RoomError_CreateFailed"), item.Status));
 			}
-			UOSUID = item.OwnerId;
+			UOSUID = (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer)
+				? PortLocalIdentity.LocalSteamIdString
+				: item.OwnerId;
 			UOSRoomUUID = roomUuid;
 			UOSRoomCode = item.RoomCode?.Trim() ?? string.Empty;
 			UOSJoinCode = ((item.Visibility == LobbyRoomVisibility.Private) ? item.JoinCode : string.Empty);
