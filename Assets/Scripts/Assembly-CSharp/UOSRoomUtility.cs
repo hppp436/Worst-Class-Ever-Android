@@ -142,6 +142,10 @@ public static class UOSRoomUtility
 
 	public static string GetHostSteamDisplayName()
 	{
+		if (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer)
+		{
+			return "Player";
+		}
 		if (SteamManager.Initialized)
 		{
 			string personaName = SteamFriends.GetPersonaName();
