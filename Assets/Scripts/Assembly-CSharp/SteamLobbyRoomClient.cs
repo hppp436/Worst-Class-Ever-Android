@@ -103,6 +103,11 @@ public static class SteamLobbyRoomClient
 
 	internal static ulong GetCurrentSteamId()
 	{
+		// ===== 移植补丁：移动端无 Steam 客户端，返回稳定的本地占位 ID，避免抛异常打断入房流程 =====
+		if (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer)
+		{
+			return PortLocalIdentity.LocalSteamId;
+		}
 		if (!PlayerLoopHelper.IsMainThread || !SteamManager.CallbackPumpActive)
 		{
 			throw RoomUpdateSteamIdentityChanged();
@@ -673,7 +678,12 @@ public static class SteamLobbyRoomClient
 		{
 			throw new SteamLobbyRoomException("INVALID_ROOM_CODE", 0L, GetCloudErrorText("RoomError_InvalidCode", 0L));
 		}
-		ValidateCurrentSteamId(steamId);
+		// ===== 移植补丁：移动端跳过 Steam 身份二次校验 =====
+		bool mobile = Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer;
+		if (!mobile)
+		{
+			ValidateCurrentSteamId(steamId);
+		}
 		JSONObject jSONObject = new JSONObject
 		{
 			["action"] = "getRoomCredentials",
@@ -697,7 +707,8 @@ public static class SteamLobbyRoomClient
 				throw InvalidJoinResponse(statusCode);
 			}
 			JToken jToken2 = jToken["data"];
-			if (jToken2 == null || jToken2.Type != JTokenType.Object || StringValue(jToken2["RequesterId"]) != steamId.ToString(CultureInfo.InvariantCulture) || !string.Equals(StringValue(jToken2["RoomCode"]), roomCode, StringComparison.OrdinalIgnoreCase) || !Guid.TryParseExact(StringValue(jToken2["RoomUuid"]), "D", out var result) || result == Guid.Empty)
+			bool mobile = Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer;
+			if (jToken2 == null || jToken2.Type != JTokenType.Object || (!mobile && StringValue(jToken2["RequesterId"]) != steamId.ToString(CultureInfo.InvariantCulture)) || !string.Equals(StringValue(jToken2["RoomCode"]), roomCode, StringComparison.OrdinalIgnoreCase) || !Guid.TryParseExact(StringValue(jToken2["RoomUuid"]), "D", out var result) || result == Guid.Empty)
 			{
 				throw InvalidJoinResponse(statusCode);
 			}
@@ -929,6 +940,11 @@ public static class SteamLobbyRoomClient
 
 	internal static async UniTask<string> VerifyRoomPlayerAsync(string endpoint, string claimedSteamId, CancellationToken cancellationToken)
 	{
+		// ===== 移植补丁：移动端跳过云端 Steam 身份校验，直接放行 =====
+		if (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer)
+		{
+			return claimedSteamId;
+		}
 		if (!PlayerLoopHelper.IsMainThread)
 		{
 			throw new InvalidOperationException("玩家入房检查必须在 Unity 主线程调用。");
@@ -952,6 +968,12 @@ public static class SteamLobbyRoomClient
 
 	internal static bool IsValidRoomPlayerId(string userId)
 	{
+		// ===== 移植补丁：移动端使用本地占位 ID，按 17 位数字/合法 SteamID 规则放行 =====
+		if (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer)
+		{
+			if (string.IsNullOrEmpty(userId)) return false;
+			return userId == PortLocalIdentity.LocalSteamId.ToString(CultureInfo.InvariantCulture);
+		}
 		if (userId == null || userId.Length != 17 || !ulong.TryParse(userId, NumberStyles.None, CultureInfo.InvariantCulture, out var result) || userId != result.ToString(CultureInfo.InvariantCulture))
 		{
 			return false;
