@@ -24,6 +24,8 @@ public class LoadMainCameraJob : SceneJob
 		base.CancellationToken.ThrowIfCancellationRequested();
 		if (gameObject == null)
 		{
+			// ===== 移植补丁：相机资源缺失时不要把兜底相机也藏掉，避免整屏黑 =====
+			GameRoot.Inst.tempCamera.gameObject.SetActive(value: true);
 			throw new InvalidOperationException("主相机资源加载失败。");
 		}
 		AsyncInstantiateOperation<GameObject> handle = UnityEngine.Object.InstantiateAsync(gameObject);
