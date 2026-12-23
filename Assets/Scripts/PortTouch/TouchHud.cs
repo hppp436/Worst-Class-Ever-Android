@@ -33,10 +33,10 @@ public class TouchHud : MonoBehaviour
 
     [Header("布局（屏幕比例，左下为 0,0）")]
     public Vector2 stickCenter = new Vector2(0.135f, 0.235f);
-    public float stickRadiusRatio = 0.115f;   // 相对屏幕短边
+    public float stickRadiusRatio = 0.145f;   // 相对屏幕短边（放大摇杆）
     [Tooltip("「名」悬浮窗默认位置（屏幕比例），拖动后会记住上次位置")]
     public Vector2 floatNamePos = new Vector2(0.075f, 0.520f);
-    public float floatNameRadius = 0.050f;    // 相对屏幕短边
+    public float floatNameRadius = 0.062f;    // 相对屏幕短边（放大悬浮窗）
 
     private const string PrefFloatX = "Port.FloatName.X";
     private const string PrefFloatY = "Port.FloatName.Y";
@@ -124,15 +124,15 @@ public class TouchHud : MonoBehaviour
 
     private void BuildButtons()
     {
-        AddBtn(eCmdType.Jump, "跳", false, new Vector2(0.862f, 0.180f), 0.078f);
-        AddBtn(eCmdType.Sprint, "冲刺", true, new Vector2(0.772f, 0.108f), 0.055f);
-        AddBtn(eCmdType.Crawl, "蹲", true, new Vector2(0.946f, 0.300f), 0.054f);
-        AddBtn(eCmdType.Interect1, "互动", false, new Vector2(0.726f, 0.248f), 0.055f);
-        AddBtn(eCmdType.UseItem, "道具", true, new Vector2(0.868f, 0.352f), 0.060f);
-        AddBtn(eCmdType.ThrowItem, "投掷", false, new Vector2(0.952f, 0.452f), 0.052f);
+        AddBtn(eCmdType.Jump, "跳", false, new Vector2(0.862f, 0.180f), 0.098f);
+        AddBtn(eCmdType.Sprint, "冲刺", true, new Vector2(0.758f, 0.100f), 0.072f);
+        AddBtn(eCmdType.Crawl, "蹲", true, new Vector2(0.948f, 0.300f), 0.070f);
+        AddBtn(eCmdType.Interect1, "互动", false, new Vector2(0.712f, 0.252f), 0.072f);
+        AddBtn(eCmdType.UseItem, "道具", true, new Vector2(0.866f, 0.360f), 0.078f);
+        AddBtn(eCmdType.ThrowItem, "投掷", false, new Vector2(0.955f, 0.468f), 0.068f);
         // 表情轮盘：按住 → Down 打开；拖动 = 鼠标位置改方向；松开 → Release 确认选中项
-        AddBtn(eCmdType.ShowAnimations, "表情", true, new Vector2(0.752f, 0.420f), 0.050f);
-        AddBtn(eCmdType.UIEscape, "菜单", false, new Vector2(0.952f, 0.900f), 0.040f);
+        AddBtn(eCmdType.ShowAnimations, "表情", true, new Vector2(0.748f, 0.430f), 0.066f);
+        AddBtn(eCmdType.UIEscape, "菜单", false, new Vector2(0.952f, 0.900f), 0.054f);
 
         // 「名」：主菜单专属悬浮窗，可拖动，位置记到 PlayerPrefs
         AddFloat("名", NicknamePanel.Open, LoadFloatPos(floatNamePos), floatNameRadius);
@@ -276,7 +276,7 @@ public class TouchHud : MonoBehaviour
             var label = b.rt.Find("Label") as RectTransform;
             if (label != null) label.sizeDelta = b.rt.sizeDelta;
             var txt = b.rt.GetComponentInChildren<Text>();
-            if (txt != null) txt.fontSize = Mathf.RoundToInt(_unit * b.r * 0.66f);
+            if (txt != null) txt.fontSize = Mathf.RoundToInt(_unit * b.r * 0.82f);
         }
 
         _lookArea = new Rect(Screen.width * 0.42f, 0f,
